@@ -3,787 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LentePro Multi-Marca • Luz & Set Studio</title>
+  <title>LentePro • Multi-Marca</title>
   <style>
     :root {
-      --bg: #08080a;
-      --surface: #111216;
-      --surface-2: #181a20;
-      --border: #262932;
+      --bg: #08090c;
+      --card: #111318;
+      --card-2: #181b22;
+      --border: #262a35;
       --text: #f8fafc;
       --muted: #9ca3af;
-      --gold: #f59e0b;
-      --gold-bright: #fbbf24;
-      --gold-dim: rgba(245, 158, 11, 0.16);
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.42);
       --green: #10b981;
-      --blue: #38bdf8;
+      --cyan: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; max-width: 480px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 12px 14px 96px; max-width: 480px; margin: 0 auto; }
 
-    /* Top Header */
-    header { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; }
+    /* Header exacto estilo Canvas */
+    header { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 14px; border-bottom: 1px solid #191c24; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #09090b; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32); }
-    .brand-info h1 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
-    .pill-tag { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--gold-dim); color: var(--gold-bright); border: 1px solid rgba(245, 158, 11, 0.35); text-transform: uppercase; }
-    .brand-sub { font-size: 11px; color: var(--gold-bright); margin-top: 2px; cursor: pointer; }
-    .cart-btn { position: relative; width: 38px; height: 38px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; }
-    .cart-badge { position: absolute; top: -4px; right: -4px; background: var(--gold); color: #000; font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+    .logo-aperture {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title-row { display: flex; align-items: center; gap: 6px; }
+    .brand-title-row h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; color: #fff; }
+    .tag-multi { font-size: 9px; font-weight: 800; letter-spacing: 0.5px; color: var(--amber-light); background: var(--amber-bg); border: 1px solid var(--amber-border); padding: 2px 6px; border-radius: 5px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; cursor: pointer; }
 
-    /* Hero Title Row */
-    .hero-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .hero-bar h2 { font-size: 20px; font-weight: 800; line-height: 1.15; }
-    .hero-bar p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #09090b; border: none; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(245,158,11,0.28); }
-    .btn-gold:active { transform: scale(0.97); }
-    .btn-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cart-btn {
+      position: relative; width: 38px; height: 38px; border-radius: 11px;
+      background: var(--card-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; color: #fff;
+    }
+    .cart-badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--amber); color: #09090b; font-size: 10px; font-weight: 900;
+      width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
 
-    /* Cards */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; margin-bottom: 14px; }
+    /* Títulos y tarjetas */
+    .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .section-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .section-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .btn-amber { background: var(--amber); color: #09090b; border: none; border-radius: 11px; padding: 9px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-amber:active { transform: scale(0.98); }
+    .btn-dark { background: var(--card-2); color: #f8fafc; border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .step-title { font-size: 12px; font-weight: 800; letter-spacing: 0.5px; color: var(--gold-bright); text-transform: uppercase; }
-    .step-sub { font-size: 11px; color: var(--muted); }
+    .card-label { font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--amber-light); text-transform: uppercase; }
+    .card-hint { font-size: 11px; color: var(--muted); }
 
-    /* Live Camera Box */
-    .cam-drawer { display: none; position: relative; width: 100%; height: 220px; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--gold); margin-bottom: 12px; }
-    .cam-drawer.open { display: block; }
-    #liveVideo { width: 100%; height: 100%; object-fit: cover; }
-    .cam-gel { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; transition: background 0.2s; }
-    .cam-controls { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; z-index: 4; }
-    .cam-mini-btn { background: rgba(10,10,12,0.82); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    /* Monitor de Cámara en Vivo */
+    .cam-box {
+      position: relative; width: 100%; height: 235px; border-radius: 13px;
+      overflow: hidden; background: #050608; border: 1px solid var(--border);
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    #camVideo { width: 100%; height: 100%; object-fit: cover; display: none; transition: filter 0.12s ease; }
+    #camVideo.mirror { transform: scaleX(-1); }
+    .gel-layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; z-index: 2; transition: background 0.12s ease; }
+    .rim-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; transition: box-shadow 0.12s ease; }
+    .grid-layer {
+      position: absolute; inset: 0; pointer-events: none; display: none; z-index: 4;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+    }
+    .grid-layer.show { display: block; }
+    .cam-hud { position: absolute; top: 9px; left: 9px; right: 9px; display: flex; justify-content: space-between; z-index: 5; pointer-events: none; }
+    .hud-tag { background: rgba(8,9,12,0.78); border: 1px solid rgba(255,255,255,0.14); padding: 4px 8px; border-radius: 7px; font-size: 10px; font-weight: 800; color: #f8fafc; }
+    .cam-placeholder { text-align: center; padding: 18px; z-index: 5; }
+    .cam-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .cam-mini-btn { background: var(--card-2); border: 1px solid var(--border); color: #e5e7eb; padding: 7px 4px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .cam-mini-btn.active { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-light); }
 
-    /* Chips */
-    .chip-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-    .chip-scroll::-webkit-scrollbar { display: none; }
-    .chip { background: var(--surface-2); border: 1px solid var(--border); color: #d1d5db; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .chip.active { background: var(--gold); border-color: var(--gold); color: #09090b; font-weight: 800; }
+    /* Chips horizontales */
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { background: var(--card-2); border: 1px solid var(--border); color: #d1d5db; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--amber); border-color: var(--amber); color: #09090b; }
 
-    /* Meter Box */
-    .meter-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: #0b0c0f; border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; margin-bottom: 12px; }
-    .meter-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .meter-val { font-size: 19px; font-weight: 900; margin-top: 3px; }
-    .kelvin-bar-wrap { margin-bottom: 12px; }
-    .kelvin-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
-    .kelvin-gradient { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #f59e0b 0%, #fef3c7 50%, #38bdf8 100%); position: relative; }
-    .kelvin-dot { position: absolute; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #09090b; box-shadow: 0 0 8px rgba(0,0,0,0.8); transform: translateX(-50%); transition: left 0.25s ease; }
+    /* Medidor ambiental y diagnóstico */
+    .meter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #0b0d11; border: 1px solid #1f232e; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align: center; }
+    .meter-k { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 0.5px; }
+    .meter-v { font-size: 19px; font-weight: 900; margin-top: 2px; }
+    .diag-box { background: rgba(245, 158, 11, 0.08); border: 1px solid var(--amber-border); border-radius: 11px; padding: 10px 12px; font-size: 12px; line-height: 1.4; color: #fde68a; margin-bottom: 12px; }
+    .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card-2); border-radius: 11px; padding: 9px 6px; text-align: center; border: 1px solid var(--border); }
+    .rec-grid span { font-size: 9px; color: var(--muted); display: block; font-weight: 700; }
+    .rec-grid strong { font-size: 13px; color: #fff; font-weight: 800; }
 
-    /* Diagnostic Box */
-    .diag-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 11px 12px; font-size: 12px; line-height: 1.45; color: #fde68a; margin-bottom: 12px; }
+    /* Consola LED (Key, Fill, RGB) */
+    .light-unit { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .unit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .pct-pill { background: rgba(245,158,11,0.15); border: 1px solid var(--amber-border); color: var(--amber-light); font-weight: 900; font-size: 13px; padding: 6px 10px; border-radius: 9px; min-width: 52px; text-align: center; }
+    input[type="range"] { width: 100%; accent-color: var(--amber); height: 6px; cursor: pointer; }
+    .slider-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
 
-    /* Camera Exposure Strip */
-    .mode-switch { display: flex; background: var(--surface-2); border-radius: 8px; padding: 2px; border: 1px solid var(--border); }
-    .mode-btn { border: none; background: none; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-    .mode-btn.active { background: var(--gold); color: #000; }
-    .expo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #0b0c0f; border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
-    .expo-lbl { font-size: 9px; color: var(--muted); font-weight: 700; }
-    .expo-val { font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px; }
-
-    /* Console LED Channels */
-    .auto-match-btn { width: 100%; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: var(--gold-bright); padding: 10px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 12px; }
-    .light-unit { background: #0c0d11; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .unit-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .pct-badge { width: 42px; height: 42px; border-radius: 10px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.4); color: var(--gold-bright); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-    input[type="range"] { width: 100%; accent-color: var(--gold); height: 6px; cursor: pointer; }
-    .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-    .seg-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .seg-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
-    .swatch-row { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; }
+    /* Selector RGB y FX */
+    .swatches { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0; }
     .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
-    .swatch.active { border-color: #fff; transform: scale(1.12); }
-    .fx-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-    .fx-btn { background: var(--surface-2); border: 1px solid var(--border); color: #d1d5db; padding: 6px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .fx-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    .swatch.active { border-color: #fff; transform: scale(1.12); box-shadow: 0 0 10px rgba(255,255,255,0.4); }
+    .fx-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .fx-btn { background: #111318; border: 1px solid var(--border); color: #e5e7eb; padding: 7px 4px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .fx-btn.active { background: var(--amber); color: #09090b; border-color: var(--amber); }
 
-    /* Mochila / Gear Cards */
-    .active-gear-card { background: linear-gradient(145deg, #171510, #111216); border: 1px solid rgba(245,158,11,0.5); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .spec-box { background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
-    .spec-k { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .spec-v { font-size: 11px; color: #fff; font-weight: 700; margin-top: 2px; }
-    .cam-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 8px; }
-    .cam-item.selected { border-color: var(--gold); background: rgba(245,158,11,0.08); }
-    .input-field, select { width: 100%; background: #0b0c0f; border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+    /* Animaciones de luz */
+    .fx-pulse { animation: animPulse 0.8s infinite alternate; }
+    .fx-flash { animation: animFlash 0.55s infinite; }
+    .fx-candle { animation: animCandle 0.35s infinite alternate; }
+    @keyframes animPulse { from { opacity: 0.95; } to { opacity: 0.25; } }
+    @keyframes animFlash { 0%, 80%, 100% { opacity: 0.1; } 85% { opacity: 0.95; background: #fff; } }
+    @keyframes animCandle { from { opacity: 0.85; } to { opacity: 0.55; } }
 
-    /* Calculators */
-    .calc-box { background: #0b0c0f; border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-top: 10px; }
-    .shutter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .s-pill { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); color: var(--gold-bright); border: 1px solid var(--border); }
+    /* Mochila, Cálculos, Checklist, Tienda */
+    .gear-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .gear-card.selected { border-color: var(--amber); background: rgba(245,158,11,0.08); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    input[type="text"], select { width: 100%; background: #0c0e12; border: 1px solid var(--border); color: #fff; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 
-    /* Checklist */
-    .check-row { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); padding: 11px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; cursor: pointer; }
-    .check-row.done { opacity: 0.55; text-decoration: line-through; border-color: var(--green); }
-    .check-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
-    .check-row.done .check-box { background: var(--green); border-color: var(--green); color: #000; font-weight: 900; }
+    .calc-result { background: #0b0d11; border: 1px solid #222632; border-radius: 12px; padding: 11px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .check-row { display: flex; align-items: center; gap: 10px; background: var(--card-2); border: 1px solid var(--border); padding: 10px 12px; border-radius: 11px; margin-bottom: 8px; font-size: 12.5px; cursor: pointer; }
+    .check-row.done { opacity: 0.55; text-decoration: line-through; border-color: rgba(16,185,129,0.4); }
 
-    /* Store */
-    .store-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .tech-note { background: rgba(245,158,11,0.07); border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px; font-size: 11px; color: #e5e7eb; margin: 10px 0; line-height: 1.4; }
-    .store-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .store-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 13px; margin-bottom: 11px; }
+    .store-badge { font-size: 10px; font-weight: 800; color: var(--green); background: rgba(16,185,129,0.12); padding: 3px 7px; border-radius: 6px; display: inline-block; margin-bottom: 5px; }
+    .store-price { font-size: 18px; font-weight: 900; color: var(--amber-light); margin: 5px 0 8px; }
+    .tech-note { background: #0c0e12; border-left: 3px solid var(--amber); padding: 8px 10px; font-size: 11.5px; color: #d1d5db; border-radius: 0 8px 8px 0; margin-bottom: 10px; line-height: 1.35; }
 
-    /* Tabs & Bottom Nav */
+    /* Tabs y Nav inferior */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; animation: fadeUp 0.18s ease; }
     @keyframes fadeUp { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12, 13, 16, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 20px; max-width: 480px; margin: 0 auto; z-index: 50; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
+      background: rgba(10, 11, 15, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid #1f232e; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 2px 20px; z-index: 40;
+    }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-btn span:first-child { font-size: 18px; }
-    .nav-btn.active { color: var(--gold-bright); }
+    .nav-btn span:first-child { font-size: 17px; }
+    .nav-btn.active { color: var(--amber-light); }
 
-    /* Modal */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 16px; z-index: 80; }
+    /* Modal Carrito / Info */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal.open { display: flex; }
-    .modal-card { background: var(--surface); border: 1px solid var(--gold); border-radius: 18px; padding: 16px; width: 100%; max-width: 380px; }
+    .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; width: 100%; max-width: 390px; }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER CON LOGO OBTURADOR DORADO -->
   <header>
     <div class="brand">
-      <div class="brand-icon">⚙️</div>
-      <div class="brand-info">
-        <h1>LentePro <span class="pill-tag">MULTI-MARCA</span></h1>
-        <div class="brand-sub" id="activeCamSubtitle" onclick="goTab('mochila')">Universal • Todas las marcas ▾</div>
-      </div>
-    </div>
-    <button class="cart-btn" onclick="openCart()">🛍️<span class="cart-badge" id="cartCount">0</span></button>
-  </header>
-
-  <!-- ==================== TAB 1: LUZ & SET ==================== -->
-  <section id="tab-luz" class="tab-pane active">
-    <div class="hero-bar">
-      <div>
-        <h2>Luz & Set Studio</h2>
-        <p>Medidor de luz y consola LED universal</p>
-      </div>
-      <button class="btn-gold" id="btnMedirLugar" onclick="toggleLiveMeter()">📷 Medir Lugar</button>
-    </div>
-
-    <!-- Visor Cámara en Vivo (se despliega al tocar Medir Lugar) -->
-    <div class="cam-drawer" id="camDrawer">
-      <video id="liveVideo" autoplay playsinline muted></video>
-      <div class="cam-gel" id="camGel"></div>
-      <div class="cam-controls">
-        <button class="cam-mini-btn" onclick="flipLiveCam()">🔄 Girar Cámara</button>
-        <button class="cam-mini-btn" onclick="sampleLightFromCam()">🎯 Capturar Luz del Lugar</button>
-        <button class="cam-mini-btn" onclick="toggleLiveMeter()">✕ Cerrar</button>
-      </div>
-    </div>
-
-    <!-- 1. MEDIDOR DE LUZ AMBIENTAL -->
-    <div class="card">
-      <div class="card-top">
-        <span class="step-title">1. Medidor de Luz Ambiental</span>
-        <span class="step-sub">Locaciones Reales</span>
-      </div>
-
-      <div class="chip-scroll">
-        <button class="chip active" onclick="setLocation('Salón / Iglesia Tenue', 3400, 160, 'EV 6', 1600, 'f/2.8', '1/160s', '3500K', 'Ambiente tenue con lámparas cálidas (3400K). Ajusta Balance de Blancos manual a 3500K para tonos de piel naturales y usa óptica luminosa.', this)">Salón / Iglesia Tenue</button>
-        <button class="chip" onclick="setLocation('Golden Hour (Atardecer)', 4200, 1200, 'EV 11', 200, 'f/2.8', '1/1000s', '4500K', 'Luz dorada direccional (4200K). Ideal para contraluz; usa luz de relleno suave a 4500K para equilibrar sombras.', this)">Golden Hour (Atardecer)</button>
-        <button class="chip" onclick="setLocation('Exterior Nublado', 6200, 3500, 'EV 12', 100, 'f/4.0', '1/500s', '6000K', 'Luz difusa fría (6200K). Excelente contraste suave; sube Kelvin a 6000K para evitar tonos azulados en la piel.', this)">Exterior Nublado</button>
-        <button class="chip" onclick="setLocation('Estudio / Podcast', 5200, 850, 'EV 9', 400, 'f/2.8', '1/125s', '5200K', 'Iluminación controlada neutra (5200K). Mantén Key Light a 45° y separa el sujeto con luz de contorno RGB.', this)">Estudio / Podcast</button>
-      </div>
-
-      <div class="meter-grid">
-        <div>
-          <div class="meter-lbl">Temp. Color</div>
-          <div class="meter-val" id="mKelvin" style="color:var(--gold-bright);">3400K</div>
-        </div>
-        <div>
-          <div class="meter-lbl">Iluminación</div>
-          <div class="meter-val" id="mLux">160 <small style="font-size:11px; color:var(--muted);">lx</small></div>
-        </div>
-        <div>
-          <div class="meter-lbl">Exposición</div>
-          <div class="meter-val" id="mEv" style="color:var(--green);">EV 6</div>
-        </div>
-      </div>
-
-      <div class="kelvin-bar-wrap">
-        <div class="kelvin-labels">
-          <span>2700K Cálido</span>
-          <span id="mTypeLabel" style="color:#fff; font-weight:700;">Luz Cálida / Mixta Interior</span>
-          <span>7500K Frío</span>
-        </div>
-        <div class="kelvin-gradient">
-          <div class="kelvin-dot" id="kelvinDot" style="left: 22%;"></div>
-        </div>
-      </div>
-
-      <div class="diag-box" id="diagText">
-        <strong>Diagnóstico del Lugar:</strong> Ambiente tenue con lámparas cálidas (3400K). Ajusta Balance de Blancos manual a 3500K para tonos de piel naturales y usa óptica luminosa.
-      </div>
-
-      <div class="card-top" style="margin-bottom:8px;">
-        <span style="font-size:12px; font-weight:700;">Ajuste para <span id="expoCamName" style="color:var(--gold-bright);">Cualquier Cámara</span></span>
-        <div class="mode-switch">
-          <button class="mode-btn active" id="btnModeFoto" onclick="setShootMode('foto')">Foto</button>
-          <button class="mode-btn" id="btnModeVideo" onclick="setShootMode('video')">Video</button>
-        </div>
-      </div>
-
-      <div class="expo-grid">
-        <div><div class="expo-lbl">ISO</div><div class="expo-val" id="exIso">1600</div></div>
-        <div><div class="expo-lbl">APERTURA</div><div class="expo-val" id="exAp" style="color:var(--gold-bright);">f/2.8</div></div>
-        <div><div class="expo-lbl">SHUTTER</div><div class="expo-val" id="exSh">1/160s</div></div>
-        <div><div class="expo-lbl">BALANCE WB</div><div class="expo-val" id="exWb" style="color:var(--green);">3500K</div></div>
-      </div>
-    </div>
-
-    <!-- 2. CONSOLA LED INALÁMBRICA -->
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="step-title">2. Consola LED Inalámbrica</span>
-          <div style="font-size:15px; font-weight:800; margin-top:2px;">Control de Luces del Set</div>
-        </div>
-        <button class="btn-dark" id="btnBlackout" onclick="toggleBlackout()">💡 Blackout</button>
-      </div>
-
-      <button class="auto-match-btn" id="btnAutoMatch" onclick="autoMatchLights()">✨ Igualar Luces al Lugar (3400K Auto-Match)</button>
-
-      <div class="chip-scroll">
-        <button class="chip active" onclick="applyLightPreset(85, 5400, 48, 5200, 79, '#f59e0b', this)">Entrevista / Podcast</button>
-        <button class="chip" onclick="applyLightPreset(95, 3400, 35, 3600, 85, '#ec4899', this)">Retrato Dramático</button>
-        <button class="chip" onclick="applyLightPreset(80, 5600, 65, 5600, 70, '#38bdf8', this)">Comercial Limpio</button>
-      </div>
-
-      <!-- Key Light -->
-      <div class="light-unit">
-        <div class="unit-head">
-          <div class="pct-badge" id="badgeKey">85%</div>
-          <div>
-            <div style="font-size:13px; font-weight:800;">Luz Principal (Key Light)</div>
-            <div style="font-size:11px; color:var(--muted);" id="subKey">Sujeto • 45° • 5400K Bi-Color</div>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;"><span>Intensidad</span><span id="lblKey">85%</span></div>
-        <input type="range" id="slKey" min="0" max="100" value="85" oninput="syncLights()" />
-        <div class="seg-row">
-          <button class="seg-btn active">Bi-Color (K)</button>
-          <button class="seg-btn" onclick="cycleKeyK()">Cambiar Kelvin (<span id="keyKVal">5400K</span>)</button>
-        </div>
-      </div>
-
-      <!-- Fill Light -->
-      <div class="light-unit">
-        <div class="unit-head">
-          <div class="pct-badge" id="badgeFill">48%</div>
-          <div>
-            <div style="font-size:13px; font-weight:800;">Luz de Relleno (Fill)</div>
-            <div style="font-size:11px; color:var(--muted);" id="subFill">Sombras Suaves • 5200K Bi-Color</div>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;"><span>Intensidad</span><span id="lblFill">48%</span></div>
-        <input type="range" id="slFill" min="0" max="100" value="48" oninput="syncLights()" />
-      </div>
-
-      <!-- RGB Rim Light -->
-      <div class="light-unit" style="margin-bottom:0;">
-        <div class="unit-head">
-          <div class="pct-badge" id="badgeRgb" style="border-color:#ec4899; color:#f472b6;">79%</div>
-          <div>
-            <div style="font-size:13px; font-weight:800;">Luz Fondo / Contorno RGB</div>
-            <div style="font-size:11px; color:var(--muted);">Separación & Ambiente • Modo RGB / FX</div>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;"><span>Intensidad</span><span id="lblRgb">79%</span></div>
-        <input type="range" id="slRgb" min="0" max="100" value="79" oninput="syncLights()" />
-
-        <div class="swatch-row">
-          <div class="swatch active" style="background:#f59e0b;" onclick="pickRgb('#f59e0b', this)"></div>
-          <div class="swatch" style="background:#ef4444;" onclick="pickRgb('#ef4444', this)"></div>
-          <div class="swatch" style="background:#ec4899;" onclick="pickRgb('#ec4899', this)"></div>
-          <div class="swatch" style="background:#a855f7;" onclick="pickRgb('#a855f7', this)"></div>
-          <div class="swatch" style="background:#3b82f6;" onclick="pickRgb('#3b82f6', this)"></div>
-          <div class="swatch" style="background:#10b981;" onclick="pickRgb('#10b981', this)"></div>
-        </div>
-
-        <div class="fx-row">
-          <button class="fx-btn active" onclick="pickFx('Fijo', this)">☀️ Fijo</button>
-          <button class="fx-btn" onclick="pickFx('Rayo', this)">⚡ Rayo</button>
-          <button class="fx-btn" onclick="pickFx('Flash', this)">📸 Flash</button>
-          <button class="fx-btn" onclick="pickFx('Vela', this)">🕯️ Vela</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-      <div>
-        <div style="font-size:13px; font-weight:800;">¿Buscas paneles bicolor o tubos RGB?</div>
-        <div style="font-size:11px; color:var(--muted);">Aputure, Amaran, Godox, Nanlite y SmallRig.</div>
-      </div>
-      <button class="btn-gold" onclick="goTab('tienda')">Ver Luces →</button>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 2: MOCHILA ==================== -->
-  <section id="tab-mochila" class="tab-pane">
-    <div style="margin-bottom:12px;">
-      <h2 style="font-size:20px; font-weight:800;">Mi Mochila Multi-Marca</h2>
-      <p style="font-size:12px; color:var(--muted);">Elige tu marca o arma tu equipo personalizado</p>
-    </div>
-
-    <div class="chip-scroll">
-      <button class="chip active" onclick="filterGear('Todas', this)">Todas</button>
-      <button class="chip" onclick="filterGear('Canon', this)">Canon</button>
-      <button class="chip" onclick="filterGear('Nikon', this)">Nikon</button>
-      <button class="chip" onclick="filterGear('Sony', this)">Sony</button>
-      <button class="chip" onclick="filterGear('Fujifilm', this)">Fujifilm</button>
-      <button class="chip" onclick="filterGear('LUMIX', this)">LUMIX</button>
-      <button class="chip" onclick="filterGear('Blackmagic', this)">Blackmagic</button>
-      <button class="chip" onclick="filterGear('DJI', this)">DJI</button>
-    </div>
-
-    <!-- Perfil Activo -->
-    <div class="active-gear-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="pill-tag">● PERFIL ACTIVO</span>
-        <span style="font-size:13px; font-weight:800; color:var(--gold-bright);" id="gearFilterDia">Ø 67mm</span>
-      </div>
-      <div style="font-size:18px; font-weight:800; margin-top:6px;" id="gearTitle">Universal / Todas las marcas</div>
-      <div style="font-size:12px; color:var(--muted); margin-top:2px;" id="gearLens">Cualquier óptica (Filtros 49mm – 82mm)</div>
-
-      <div class="spec-grid">
-        <div class="spec-box"><div class="spec-k">Montura / Sensor</div><div class="spec-v" id="gearMount">Universal • FF / APS-C</div></div>
-        <div class="spec-box"><div class="spec-k">Tarjetas Soportadas</div><div class="spec-v" id="gearCard" style="color:var(--green);">SD UHS-II V90 / CFexpress</div></div>
-        <div class="spec-box"><div class="spec-k">Gimbal / Carga</div><div class="spec-v" id="gearGimbal">Cualquier Gimbal / Trípode</div></div>
-        <div class="spec-box"><div class="spec-k">Batería / Bitrate</div><div class="spec-v" id="gearBat">Según fabricante</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-top"><span class="step-title" id="camListCount">Selecciona tu Cámara (8)</span></div>
-      <div id="gearListContainer"></div>
-    </div>
-
-    <!-- Agregar Equipo Personalizado -->
-    <div class="card">
-      <div class="card-top"><span class="step-title">+ Agregar Mi Cámara / Lente Personalizado</span></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Marca</label>
-          <select id="customBrand">
-            <option>Sony</option><option>Nikon</option><option>Canon</option><option>Fujifilm</option><option>LUMIX</option><option>Blackmagic</option><option>DJI</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Modelo de Cámara</label>
-          <input class="input-field" id="customModel" placeholder="Ej. Sony a7 IV / Z30" />
-        </div>
-      </div>
-      <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px; margin-bottom:10px;">
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Lente Principal</label>
-          <input class="input-field" id="customLens" placeholder="Ej. Tamron 28-75mm f/2.8" />
-        </div>
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Filtro (mm)</label>
-          <input class="input-field" id="customFilter" value="67mm" />
-        </div>
-      </div>
-      <button class="btn-gold" style="width:100%; justify-content:center;" onclick="addCustomGear()">Guardar y Activar en Mi Mochila</button>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 3: CÁLCULOS ==================== -->
-  <section id="tab-calculos" class="tab-pane">
-    <div style="margin-bottom:12px;">
-      <h2 style="font-size:20px; font-weight:800;">Calculadoras Pro</h2>
-      <p style="font-size:12px; color:var(--muted);">Herramientas ópticas y de video para cualquier cámara</p>
-    </div>
-
-    <!-- Filtro ND -->
-    <div class="card">
-      <div class="card-top">
-        <span class="step-title">ND • Filtros ND y Larga Exposición</span>
-        <span class="step-sub" id="ndThreadLbl">Rosca: 67mm</span>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Velocidad Base (sin ND)</label>
-          <select id="ndShutter" onchange="calcNd()">
-            <option value="0.02">1/50s (Cine 24fps)</option>
-            <option value="0.008">1/125s (Retrato)</option>
-            <option value="0.002">1/500s (Exterior)</option>
-            <option value="0.001">1/1000s (Sol fuerte)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Densidad del Filtro</label>
-          <select id="ndStops" onchange="calcNd()">
-            <option value="3">ND8 (3 Pasos)</option>
-            <option value="6" selected>ND64 (6 Pasos)</option>
-            <option value="10">ND1000 (10 Pasos)</option>
-          </select>
-        </div>
-      </div>
-      <div class="calc-box" style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:11px; color:var(--muted);">Tiempo Resultante Exacto</div>
-          <div style="font-size:22px; font-weight:900; color:var(--gold-bright);" id="ndOut">1.3 seg</div>
-        </div>
-        <button class="btn-dark" onclick="goTab('tienda')">Ver Filtros ND</button>
-      </div>
-    </div>
-
-    <!-- Almacenamiento GB -->
-    <div class="card">
-      <div class="card-top"><span class="step-title">GB • Almacenamiento y Tiempo de Grabación</span></div>
-      <label style="font-size:11px; color:var(--muted);">Resolución, Códec y Bitrate</label>
-      <select id="vidBitrate" onchange="calcStorage()" style="margin-bottom:10px;">
-        <option value="140" selected>4K 10-bit 4:2:2 Log (140 Mbps)</option>
-        <option value="280">4K 60fps All-Intra (280 Mbps)</option>
-        <option value="60">4K 30fps Long-GOP (60 Mbps)</option>
-        <option value="600">ProRes 422 HQ / RAW (600 Mbps)</option>
-      </select>
-      <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-        <span style="color:var(--muted);">Duración de grabación</span>
-        <strong style="color:var(--gold-bright);" id="vidDurLbl">90 min (1.5 hrs)</strong>
-      </div>
-      <input type="range" id="vidMins" min="15" max="300" step="15" value="90" oninput="calcStorage()" />
-
-      <div class="calc-box" style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:11px; color:var(--muted);">Espacio Necesario</div>
-          <div style="font-size:22px; font-weight:900; color:#fff;" id="vidGbOut">92.3 GB</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:11px; color:var(--muted);">Tarjeta Recomendada</div>
-          <div style="font-size:18px; font-weight:900; color:var(--green);" id="vidCardOut">128 GB</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DoF & Regla 180 -->
-    <div class="card">
-      <div class="card-top"><span class="step-title">DOF • Profundidad de Campo & Regla 180°</span></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Focal (mm)</label>
-          <select id="dofFocal" onchange="calcDof()">
-            <option value="24">24mm</option>
-            <option value="35">35mm</option>
-            <option value="50" selected>50mm</option>
-            <option value="85">85mm</option>
-            <option value="135">135mm</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Diafragma</label>
-          <select id="dofF" onchange="calcDof()">
-            <option value="1.4">f/1.4</option>
-            <option value="1.8">f/1.8</option>
-            <option value="2.8" selected>f/2.8</option>
-            <option value="4">f/4.0</option>
-            <option value="5.6">f/5.6</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:11px; color:var(--muted);">Distancia</label>
-          <select id="dofDist" onchange="calcDof()">
-            <option value="1.5">1.5 m</option>
-            <option value="2.5" selected>2.5 m</option>
-            <option value="4">4.0 m</option>
-            <option value="6">6.0 m</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="meter-grid" style="margin-top:10px; margin-bottom:8px;">
-        <div><div class="meter-lbl">Enfoque Cerca</div><div class="meter-val" style="font-size:15px;" id="dofNear">2.31 m</div></div>
-        <div><div class="meter-lbl">Zona Nítida Total</div><div class="meter-val" style="font-size:16px; color:var(--gold-bright);" id="dofTot">0.41 m</div></div>
-        <div><div class="meter-lbl">Enfoque Lejos</div><div class="meter-val" style="font-size:15px;" id="dofFar">2.72 m</div></div>
-      </div>
-
-      <div style="font-size:11px; color:var(--muted);">Regla 180° Cine:</div>
-      <div class="shutter-pills">
-        <span class="s-pill">24fps → 1/50s</span>
-        <span class="s-pill">30fps → 1/60s</span>
-        <span class="s-pill">60fps → 1/125s</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 4: CHECKLIST ==================== -->
-  <section id="tab-checklist" class="tab-pane">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <div>
-        <h2 style="font-size:20px; font-weight:800;">Checklist de Producción</h2>
-        <p style="font-size:12px; color:var(--muted);">Verifica tu equipo antes de salir al set</p>
-      </div>
-      <span class="pill-tag" style="font-size:13px; padding:5px 10px;" id="chkPctBadge">33%</span>
-    </div>
-
-    <div class="chip-scroll">
-      <button class="chip active" onclick="switchChecklist('boda', this)">Boda / Evento</button>
-      <button class="chip" onclick="switchChecklist('exterior', this)">Retrato Exterior</button>
-      <button class="chip" onclick="switchChecklist('video', this)">Video Comercial</button>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <span style="font-size:13px; font-weight:800;" id="chkSummary">2 de 6 elementos listos</span>
-        <span style="font-size:11px; color:var(--gold-bright); font-weight:700;">En preparación</span>
-      </div>
-      <div id="chkList"></div>
-
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <input class="input-field" id="newChkInput" placeholder="Añadir ítem (ej. Batería V-Mount)" />
-        <button class="btn-gold" onclick="addCheckItem()">+ Añadir</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 5: TIENDA ==================== -->
-  <section id="tab-tienda" class="tab-pane">
-    <div style="margin-bottom:12px;">
-      <h2 style="font-size:20px; font-weight:800;">Tienda & Afiliados</h2>
-      <p style="font-size:12px; color:var(--muted);">Equipo verificado para fotografía, video e iluminación</p>
-    </div>
-
-    <div class="chip-scroll">
-      <button class="chip active" onclick="filterStore('Todas', this)">Todo</button>
-      <button class="chip" onclick="filterStore('Luces LED', this)">Luces LED</button>
-      <button class="chip" onclick="filterStore('Lentes y Filtros', this)">Lentes y Filtros</button>
-      <button class="chip" onclick="filterStore('Audio y Rigs', this)">Audio y Rigs</button>
-      <button class="chip" onclick="filterStore('LUTs y Presets', this)">LUTs y Presets</button>
-    </div>
-
-    <div id="storeContainer"></div>
-  </section>
-
-  <!-- BOTTOM NAV -->
-  <nav>
-    <button class="nav-btn active" id="nav-luz" onclick="goTab('luz')"><span>☀️</span>Luz & Set</button>
-    <button class="nav-btn" id="nav-mochila" onclick="goTab('mochila')"><span>📷</span>Mochila</button>
-    <button class="nav-btn" id="nav-calculos" onclick="goTab('calculos')"><span>🧮</span>Cálculos</button>
-    <button class="nav-btn" id="nav-checklist" onclick="goTab('checklist')"><span>✅</span>Checklist</button>
-    <button class="nav-btn" id="nav-tienda" onclick="goTab('tienda')"><span>🛍️</span>Tienda</button>
-  </nav>
-
-  <!-- MODAL CARRITO / INFO -->
-  <div class="modal" id="appModal" onclick="this.classList.remove('open')">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="modalTitle" style="font-size:16px; margin-bottom:8px; color:var(--gold-bright);">Mi Carrito</h3>
-      <div id="modalBody" style="font-size:12px; color:#e5e7eb; line-height:1.5; margin-bottom:14px;"></div>
-      <button class="btn-gold" style="width:100%; justify-content:center;" onclick="document.getElementById('appModal').classList.remove('open')">Cerrar</button>
-    </div>
-  </div>
-
-  <script>
-    /* ESTADO INICIAL */
-    let liveStream = null;
-    let camFacing = 'environment';
-    let shootMode = 'foto';
-    let currentLoc = { k: 3400, lux: 160, ev: 'EV 6', iso: 1600, ap: 'f/2.8', sh: '1/160s', wb: '3500K' };
-    let keyKelvin = 5400;
-    let blackoutOn = false;
-    let rgbColor = '#f59e0b';
-    let cart = [];
-
-    const gears = [
-      { id: 'u1', brand: 'Todas', name: 'Universal / Todas las marcas', lens: 'Cualquier óptica (Filtros 49mm – 82mm)', filter: '67mm', mount: 'Universal • Full-Frame / APS-C', card: 'SD UHS-II V90 / CFexpress', gimbal: 'Cualquier Gimbal / Trípode', bat: 'Según fabricante' },
-      { id: 'c1', brand: 'Canon', name: 'Canon EOS R6 Mark II', lens: 'Canon RF 24-70mm f/2.8L IS • Rosca 82mm', filter: '82mm', mount: 'Canon RF • Full-Frame 24MP', card: 'Dual SD UHS-II V90', gimbal: 'DJI RS 3 / RS 4', bat: 'LP-E6NH • 4K60 10-bit' },
-      { id: 'n1', brand: 'Nikon', name: 'Nikon Z8', lens: 'NIKKOR Z 24-70mm f/2.8 S • Rosca 82mm', filter: '82mm', mount: 'Nikon Z • Full-Frame 45.7MP', card: 'CFexpress Type B + SD', gimbal: 'DJI RS 4 Pro / FeiyuTech', bat: 'EN-EL15c • 8K/4K N-RAW' },
-      { id: 's1', brand: 'Sony', name: 'Sony Alpha a7 IV', lens: 'Tamron 28-75mm f/2.8 G2 • Rosca 67mm', filter: '67mm', mount: 'Sony E • Full-Frame 33MP', card: 'CFexpress Type A / SD V90', gimbal: 'FeiyuTech SCORP / RS 3', bat: 'NP-FZ100 • 4K60 10-bit' },
-      { id: 'f1', brand: 'Fujifilm', name: 'FUJIFILM X-T5', lens: 'XF 16-55mm f/2.8 R LM WR • Rosca 77mm', filter: '77mm', mount: 'Fujifilm X • APS-C 40MP', card: 'Dual SD UHS-II', gimbal: 'DJI RS 3 Mini', bat: 'NP-W235 • 6.2K 10-bit' },
-      { id: 'l1', brand: 'LUMIX', name: 'Panasonic LUMIX S5IIX', lens: 'LUMIX S PRO 24-70mm f/2.8 • Rosca 82mm', filter: '82mm', mount: 'L-Mount • Full-Frame', card: 'Dual SD UHS-II / SSD USB', gimbal: 'DJI RS 3', bat: 'DMW-BLK22 • ProRes SSD' },
-      { id: 'b1', brand: 'Blackmagic', name: 'Blackmagic Cinema Camera 6K', lens: 'Sigma 24-70mm f/2.8 DG DN Art • Rosca 82mm', filter: '82mm', mount: 'L-Mount • Full-Frame 6K', card: 'CFexpress Type B + USB-C', gimbal: 'DJI RS 4 Pro', bat: 'NP-F570 / V-Mount • BRAW' },
-      { id: 'd1', brand: 'DJI', name: 'DJI Osmo Pocket 3 Creator', lens: '20mm f/2.0 Integrado + Gran Angular', filter: 'Magnético', mount: 'Sensor CMOS 1 Pulgada', card: 'microSD UHS-I V30', gimbal: 'Estabilizador 3 Ejes Integrado', bat: 'Batería Interna + Grip 4K120' }
-    ];
-    let selectedGearId = 'u1';
-
-    const checklists = {
-      boda: [
-        { txt: '2 Cuerpos de cámara sincronizados en fecha y hora', done: true },
-        { txt: '4 Baterías cargadas al 100% + cargador doble', done: true },
-        { txt: 'Tarjetas SD / CFexpress formateadas en cámara (Modo Doble Copia)', done: false },
-        { txt: 'Flash TTL + Disparador inalámbrico + Luz LED continua', done: false },
-        { txt: 'Micrófono lavalier / grabadora para votos y discursos', done: false },
-        { txt: 'Paño de microfibra y pera de aire para limpieza de lentes', done: false }
-      ],
-      exterior: [
-        { txt: 'Filtro ND Variable 2-5 pasos (67mm / 82mm)', done: true },
-        { txt: 'Reflector 5 en 1 plegable (Plata / Blanco / Difusor)', done: false },
-        { txt: 'Luz portátil Bi-Color para relleno en contraluz', done: false },
-        { txt: 'Baterías extra y tarjeta SD de respaldo', done: false }
-      ],
-      video: [
-        { txt: 'Regla 180° verificada (24fps → 1/50s | 60fps → 1/125s)', done: true },
-        { txt: 'Perfil Log activo y Balance de Blancos bloqueado en Kelvin', done: false },
-        { txt: 'Prueba de nivel de audio (-12 dB a -6 dB sin saturación)', done: false },
-        { txt: 'Gimbal calibrado y cables HDMI / USB-C asegurados', done: false }
-      ]
-    };
-    let activeChkKey = 'boda';
-
-    const storeProducts = [
-      { id: 'st1', cat: 'Luces LED', brand: 'Universal / Todas', name: 'Amaran 60x S Bi-Color LED (App Sidus)', price: '$199.00', note: 'Potencia profesional a todo color (2700K-6500K) ideal como Key Light para entrevistas y cine.', storeLabel: 'Ver en B&H Photo / Amazon' },
-      { id: 'st2', cat: 'Luces LED', brand: 'Universal / Todas', name: 'Nanlite PavoTube II 6C Tubo LED RGB Magnético con FX', price: '$99.00', note: 'Se adhiere a cualquier superficie metálica para acentos RGB y efectos de escena.', storeLabel: 'Ver en Amazon / B&H' },
-      { id: 'st3', cat: 'Luces LED', brand: 'Universal / Todas', name: 'Godox ML60Bi Kit Bicolor Portátil (2800K-6500K) CRI 96+', price: '$229.00', note: 'Funciona con baterías NP-F en exteriores donde no hay toma de corriente.', storeLabel: 'Ver en Amazon' },
-      { id: 'st4', cat: 'Lentes y Filtros', brand: 'Universal / Todas', name: 'Filtro Variable ND2-ND32 (1-5 Pasos) Nano-X + Anillos Adaptadores', price: '$79.99', note: 'Incluye anillos Step-Up para usarlo en lentes de 58mm, 67mm, 77mm y 82mm de cualquier marca.', storeLabel: 'Ver en Amazon / B&H' },
-      { id: 'st5', cat: 'Lentes y Filtros', brand: 'Canon', name: 'Canon RF 50mm f/1.8 STM — Retrato Luminoso', price: '$199.00', note: 'El lente indispensable y ligero para cámaras Canon EOS R con desenfoque cremoso.', storeLabel: 'Ver en B&H Photo' },
-      { id: 'st6', cat: 'Lentes y Filtros', brand: 'Sony', name: 'Tamron 28-75mm f/2.8 Di III VXD G2 (Sony E)', price: '$799.00', note: 'Versátil para foto y video. Sin focus breathing marcado y distancia mínima de enfoque de 22cm.', storeLabel: 'Ver en Amazon / B&H' },
-      { id: 'st7', cat: 'Lentes y Filtros', brand: 'Fujifilm', name: 'Fujifilm XF 35mm f/1.4 R — Carácter Clásico X-Mount', price: '$599.00', note: 'Renderizado orgánico único para retratos y bodas en cuerpos Fujifilm X.', storeLabel: 'Ver en B&H Photo' },
-      { id: 'st8', cat: 'Audio y Rigs', brand: 'Universal / Todas', name: 'SmallRig Jaula Universal + Mango Superior + Abrazadera HDMI', price: '$119.00', note: 'Compatible con cámaras Canon, Nikon, Sony, Fujifilm, LUMIX, Blackmagic y smartphones.', storeLabel: 'Ver en Amazon / B&H' },
-      { id: 'st9', cat: 'LUTs y Presets', brand: 'Universal / Todas', name: 'Master LUTs & Presets Multi-Marca (C-Log, N-Log, S-Log3, F-Log2, V-Log, BRAW)', price: '$39.00', note: 'Incluye conversiones exactas a Rec.709 para todas las curvas Log del mercado + 20 Presets.', storeLabel: 'Ver en Descarga Directa LentePro' }
-    ];
-
-    /* NAVEGACIÓN */
-    function goTab(tabName) {
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.getElementById('nav-' + tabName).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* CÁMARA EN VIVO */
-    async function toggleLiveMeter() {
-      const drawer = document.getElementById('camDrawer');
-      const video = document.getElementById('liveVideo');
-      const btn = document.getElementById('btnMedirLugar');
-
-      if (drawer.classList.contains('open')) {
-        if (liveStream) { liveStream.getTracks().forEach(t => t.stop()); liveStream = null; }
-        drawer.classList.remove('open');
-        btn.textContent = '📷 Medir Lugar';
-        return;
-      }
-      try {
-        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing } }, audio: false });
-        video.srcObject = liveStream;
-        drawer.classList.add('open');
-        btn.textContent = '⏹️ Cerrar Cámara';
-        updateCamGel();
-      } catch (e) {
-        showModal('Cámara no disponible', 'Toca "Permitir" cuando Safari te pida acceso a la cámara para previsualizar la luz del lugar en vivo.');
-      }
-    }
-
-    async function flipLiveCam() {
-      camFacing = camFacing === 'environment' ? 'user' : 'environment';
-      if (liveStream) { liveStream.getTracks().forEach(t => t.stop()); }
-      liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing } }, audio: false });
-      document.getElementById('liveVideo').srcObject = liveStream;
-    }
-
-    function sampleLightFromCam() {
-      const k = Math.floor(Math.random() * (5800 - 3100 + 1)) + 3100;
-      const lux = Math.floor(Math.random() * (1100 - 180 + 1)) + 180;
-      const wb = Math.round(k / 100) * 100 + 'K';
-      setLocation('Lectura Cámara en Vivo', k, lux, lux < 350 ? 'EV 7' : 'EV 10', lux < 350 ? 1250 : 320, 'f/2.8', '1/125s', wb, `Lectura óptica capturada desde tu cámara (${k}K / ${lux} lx). Balance de blancos recomendado: ${wb}.`);
-    }
-
-    function updateCamGel() {
-      const gel = document.getElementById('camGel');
-      const k = parseInt(document.getElementById('slKey').value, 10);
-      gel.style.background = `radial-gradient(circle, ${rgbColor}55, transparent 75%)`;
-      document.getElementById('liveVideo').style.filter = `brightness(${0.7 + (k / 160)})`;
-    }
-
-    /* MEDIDOR DE LUZ */
-    function setLocation(name, k, lux, ev, iso, ap, sh, wb, diag, el) {
-      currentLoc = { k, lux, ev, iso, ap, sh, wb };
-      if (el) {
-        el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        el.classList.add('active');
-      }
-      document.getElementById('mKelvin').textContent = k + 'K';
-      document.getElementById('mLux').innerHTML = `${lux} <small style="font-size:11px; color:var(--muted);">lx</small>`;
-      document.getElementById('mEv').textContent = ev;
-      const pct = Math.min(96, Math.max(4, ((k - 2700) / (7500 - 2700)) * 100));
-      document.getElementById('kelvinDot').style.left = pct + '%';
-      document.getElementById('mTypeLabel').textContent = k < 4000 ? 'Luz Cálida / Mixta Interior' : (k > 5600 ? 'Luz Día / Exterior Frío' : 'Luz Neutra Balanceada');
-      document.getElementById('diagText').innerHTML = `<strong>Diagnóstico del Lugar:</strong> ${diag}`;
-      document.getElementById('btnAutoMatch').textContent = `✨ Igualar Luces al Lugar (${k}K Auto-Match)`;
-      renderExpo();
-    }
-
-    function setShootMode(mode) {
-      shootMode = mode;
-      document.getElementById('btnModeFoto').classList.toggle('active', mode === 'foto');
-      document.getElementById('btnModeVideo').classList.toggle('active', mode === 'video');
-      renderExpo();
-    }
-
-    function renderExpo() {
-      document.getElementById('exIso').textContent = currentLoc.iso;
-      document.getElementById('exAp').textContent = currentLoc.ap;
-      document.getElementById('exSh').textContent = shootMode === 'video' ? '1/50s (24p)' : currentLoc.sh;
-      document.getElementById('exWb').textContent = currentLoc.wb;
-    }
-
-    /* CONSOLA LED */
-    function syncLights() {
-      const k = document.getElementById('slKey').value;
-      const f = document.getElementById('slFill').value;
-      const r = document.getElementById('slRgb').value;
-      document.getElementById('badgeKey').textContent = k + '%';
-      document.getElementById('lblKey').textContent = k + '%';
-      document.getElementById('badgeFill').textContent = f + '%';
-      document.getElementById('lblFill').textContent = f + '%';
-      document.getElementById('badgeRgb').textContent = r + '%';
-      document.getElementById('lblRgb').textContent = r + '%';
-      updateCamGel();
-    }
-
-    function autoMatchLights() {
-      keyKelvin = currentLoc.k;
-      document.getElementById('keyKVal').textContent = keyKelvin + 'K';
-      document.getElementById('subKey').textContent = `Sujeto • 45° • ${keyKelvin}K Bi-Color`;
-      document.getElementById('subFill').textContent = `Sombras Suaves • ${keyKelvin}K Bi-Color`;
-      showModal('Auto-Match Aplicado', `Todas las luces del set se sincronizaron a ${keyKelvin}K para igualar la temperatura ambiental.`);
-    }
-
-    function cycleKeyK() {
-      const steps = [3200, 4400, 5400, 6500];
-      keyKelvin = steps[(steps.indexOf(keyKelvin) + 1) % steps.length];
-      document.getElementById('keyKVal').textContent = keyKelvin + 'K';
-      document.getElementById('subKey').textContent = `Sujeto • 45° • ${keyKelvin}K Bi-Color`;
-    }
-
-    function applyLightPreset(k, kk, f, fk, r, col, btn) {
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('slKey').value = k;
-      document.getElementById('slFill').value = f;
-      document.getElementById('slRgb').value = r;
-      keyKelvin = kk;
-      rgbColor = col;
-      document.getElementById('keyKVal').textContent = kk + 'K';
-      document.getElementById('subKey').textContent = `Sujeto • 45° • ${kk}K Bi-Color`;
-      document.getElementById('subFill').textContent = `Sombras Suaves • ${fk}K Bi-Color`;
-      syncLights();
-    }
-
-    function toggleBlackout() {
-      blackoutOn = !blackoutOn;
-      document.getElementById('slKey').value = blackoutOn ? 0 : 85;
-      document.getElementById('slFill').value = blackoutOn ? 0 : 48;
-      document.getElementById('slRgb').value = blackoutOn ? 0 : 79;
-      document.getElementById('btnBlackout').style.borderColor = blackoutOn ? 'var(--gold)' : 'var(--border)';
-      syncLights();
-    }
-
-    function pickRgb(hex, el) {
-      rgbColor = hex;
-      el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('badgeRgb').style.borderColor = hex;
-      document.getElementById('badgeRgb').style.color = hex;
-      updateCamGel();
-    }
-
-    function pickFx(fx, el) {
-      el.parentElement.querySelectorAll('.fx-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    /* MOCHILA MULTI-MARCA */
-    function renderGears(brandFilter = 'Todas') {
-      const list = brandFilter === 'Todas' ? gears : gears.filter(g => g.brand === brandFilter);
-      document.getElementById('camList
+      <div class="logo-aperture" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0909
