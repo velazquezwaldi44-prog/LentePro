@@ -136,8 +136,8 @@
 
     /* Botones FX y Preset */
     .fx-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 7px; margin-top: 4px; }
-    .btn-dark { background: var(--card-2); color: #f8fafc; border: 1px solid var(--border); border-radius: 11px; padding: 9px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; }
-    .btn-amber { background: var(--amber); color: #09090b; border: none; border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; }
+    .btn-dark { background: var(--card-2); color: #f8fafc; border: 1px solid var(--border); border-radius: 11px; padding: 9px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-amber { background: var(--amber); color: #09090b; border: none; border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 
     /* Medidor Ambiental y Diagnóstico */
     .meter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #0a0b0f; border: 1px solid #1f232e; border-radius: 12px; padding: 10px; margin-bottom: 10px; text-align: center; }
@@ -163,6 +163,7 @@
     .store-badge { font-size: 10px; font-weight: 800; color: var(--green); background: rgba(16,185,129,0.12); padding: 3px 7px; border-radius: 6px; display: inline-block; margin-bottom: 5px; }
     .store-price { font-size: 18px; font-weight: 900; color: var(--amber-light); margin: 5px 0 8px; }
     .tech-note { background: #0a0b0f; border-left: 3px solid var(--amber); padding: 8px 10px; font-size: 11.5px; color: #d1d5db; border-radius: 0 8px 8px 0; margin-bottom: 10px; line-height: 1.35; }
+    .affiliate-disclosure { font-size: 10.5px; color: var(--muted); text-align: center; padding: 8px 6px 14px; line-height: 1.4; }
 
     /* Tabs y Nav inferior (5 pestañas) */
     .tab-pane { display: none; }
@@ -439,9 +440,10 @@
     </div>
   </section>
 
-  <!-- PESTAÑA 5: TIENDA -->
+  <!-- PESTAÑA 5: TIENDA CON ID lenteprostudi-20 -->
   <section id="tab-tienda" class="tab-pane">
     <div id="storeContainer"></div>
+    <p class="affiliate-disclosure">Como Asociado de Amazon (ID: lenteprostudi-20), LentePro percibe ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
   </section>
 
   <!-- MODAL -->
@@ -466,6 +468,7 @@
   <canvas id="hiddenCanvas" style="display:none;"></canvas>
 
   <script>
+    const AMAZON_TAG = 'lenteprostudi-20';
     let stream = null;
     let facing = 'environment';
     let isPro = false;
@@ -503,10 +506,10 @@
     }));
 
     const storeCatalog = [
-      { id: 's1', tag: 'Universal / Todas', cat: 'Luces LED', title: 'Amaran 60x S Luz Continua Bi-Color + App Sidus', price: '$199.00', note: 'Potencia profesional (2700K-6500K) ideal como Key Light para entrevistas y cine.' },
-      { id: 's2', tag: 'Universal / Todas', cat: 'Luces LED', title: 'Nanlite PavoTube II 6C Tubo LED RGB Magnético', price: '$99.00', note: 'Se adhiere a cualquier superficie metálica para acentos RGB y efectos de escena.' },
-      { id: 's3', tag: 'Universal / Todas', cat: 'Lentes y Filtros', title: 'Filtro Variable ND2-ND32 Nano-X + Anillos', price: '$79.99', note: 'Incluye anillos Step-Up para lentes de 58mm, 67mm, 77mm y 82mm.' },
-      { id: 's4', tag: 'Multi-Marca', cat: 'LUTs y Presets', title: 'Master LUTs & Presets (S-Log3, N-Log, C-Log)', price: '$39.00', note: 'Conversiones exactas a Rec.709 para todas las curvas Log del mercado.' }
+      { id: 's1', tag: 'Universal / Todas', cat: 'Luces LED', title: 'Amaran 60x S Luz Continua Bi-Color + App Sidus', price: '$199.00', note: 'Potencia profesional (2700K-6500K) ideal como Key Light para entrevistas y cine.', url: `https://www.amazon.com/s?k=Amaran+60x+S+Bi-Color+LED+Video+Light&tag=${AMAZON_TAG}` },
+      { id: 's2', tag: 'Universal / Todas', cat: 'Luces LED', title: 'Nanlite PavoTube II 6C Tubo LED RGB Magnético', price: '$99.00', note: 'Se adhiere a cualquier superficie metálica para acentos RGB y efectos de escena.', url: `https://www.amazon.com/s?k=Nanlite+PavoTube+II+6C+RGBWW+LED+Tube&tag=${AMAZON_TAG}` },
+      { id: 's3', tag: 'Universal / Todas', cat: 'Lentes y Filtros', title: 'Filtro Variable ND2-ND32 Nano-X + Anillos', price: '$79.99', note: 'Incluye anillos Step-Up para lentes de 58mm, 67mm, 77mm y 82mm.', url: `https://www.amazon.com/s?k=K%26F+Concept+Variable+ND2-ND32+Nano-X+Filter&tag=${AMAZON_TAG}` },
+      { id: 's4', tag: 'Multi-Marca', cat: 'Estudio & Audio', title: 'RØDECaster Duo / Micrófono Inalámbrico Estudio', price: '$499.00', note: 'Interfaz todo en uno para podcasts, streaming y producción audiovisual profesional.', url: `https://www.amazon.com/s?k=RODECaster+Duo+Integrated+Audio+Production+Studio&tag=${AMAZON_TAG}` }
     ];
 
     function goTab(id) {
@@ -741,7 +744,7 @@
       inp.value = ''; renderChecklist();
     }
 
-    /* TIENDA */
+    /* TIENDA CON ENLACES REALES DE AMAZON ASSOCIATES */
     function renderStore() {
       document.getElementById('storeContainer').innerHTML = storeCatalog.map(p => `
         <div class="store-card">
@@ -751,7 +754,7 @@
           <div class="tech-note"><strong>Nota Técnica:</strong> ${p.note}</div>
           <div class="form-grid" style="margin-bottom:0;">
             <button class="btn-amber" onclick="addCart('${p.id}')">Agregar al Carrito</button>
-            <button class="btn-dark" onclick="showModal('Enlace de Afiliado', 'Conecta aquí tu enlace de Amazon/B&H para: ${p.title}')">Ver Oferta ↗</button>
+            <a class="btn-dark" href="${p.url}" target="_blank" rel="noopener noreferrer">Ver en Amazon ↗</a>
           </div>
         </div>
       `).join('');
@@ -763,7 +766,7 @@
     }
     function openCartModal() {
       if (!cart.length) { showModal('Carrito Vacío', 'Aún no has agregado productos desde la pestaña Tienda.'); return; }
-      const html = cart.map(c => `<div style="margin-bottom:6px;">• ${c.title} — <strong style="color:#fbbf24;">${c.price}</strong></div>`).join('');
+      const html = cart.map(c => `<div style="margin-bottom:8px;">• ${c.title} — <strong style="color:#fbbf24;">${c.price}</strong> <a href="${c.url}" target="_blank" style="color:#38bdf8;font-weight:700;margin-left:4px;">Comprar ↗</a></div>`).join('');
       document.getElementById('mTitle').textContent = `Tu Carrito (${cart.length})`;
       document.getElementById('mPhoto').style.display = 'none';
       document.getElementById('mContent').innerHTML = html;
