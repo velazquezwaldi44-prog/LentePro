@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LentePro - Asistente Multi-Marca</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #2563eb;
+      --gold: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 480px; margin: 0 auto; padding-bottom: 84px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+    .badge { font-size: 11px; background: rgba(37,99,235,0.2); color: #60a5fa; padding: 4px 8px; border-radius: 99px; border: 1px solid rgba(96,165,250,0.3); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-title { font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #e5e7eb; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .control-group { margin-bottom: 12px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tool-btn { background: #212530; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 12px; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tool-btn:active { background: #2b303e; }
+    .pro-banner { background: linear-gradient(135deg, #1e2330, #161922); border: 1px solid rgba(234,179,8,0.4); }
+    .btn-pro { background: var(--gold); color: #111; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #14171e; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 18px; max-width: 480px; margin: 0 auto; }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .nav-item.active { color: #60a5fa; font-weight: 600; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 380px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">📷 LentePro</div>
+    <span class="badge" id="planBadge">Plan Gratuito</span>
+  </header>
+
+  <main id="tab-dashboard" class="tab-content active">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Consola de Luces (DMX / BLE)</span>
+        <span style="font-size:11px; color:#34d399;">● 3 en línea</span>
+      </div>
+      <p class="card-sub">Control rápido de intensidad y temperatura de color</p>
+      <div class="control-group">
+        <div class="control-label"><span>☀️ Intensidad</span><span id="valInt">80%</span></div>
+        <input type="range" min="0" max="100" value="80" oninput="document.getElementById('valInt').textContent=this.value+'%'" />
+      </div>
+      <div class="control-group" style="margin-bottom:0;">
+        <div class="control-label"><span>🌡️ Temperatura</span><span id="valKel">5600K</span></div>
+        <input type="range" min="2700" max="6500" step="100" value="5600" oninput="document.getElementById('valKel').textContent=this.value+'K'" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Herramientas Técnicas</span></div>
+      <p class="card-sub">Cálculos rápidos en set para Sony, Nikon y Canon</p>
+      <div class="grid-2">
+        <button class="tool-btn" onclick="openTool('Fotómetro EV', 'ISO 100 • f/2.8 • 1/125s → Exposición óptima en exterior nublado.')">☀️ Fotómetro EV</button>
+        <button class="tool-btn" onclick="openTool('Profundidad de Campo', '28-75mm a f/2.8 (sujeto a 2m): zona nítida de 1.88m a 2.14m.')">🎯 Profundidad Campo</button>
+      </div>
+    </div>
+
+    <div class="card pro-banner">
+      <div class="card-header">
+        <span class="card-title" style="color:var(--gold);">LentePro Versión Pro</span>
+        <button class="btn-pro" onclick="togglePro()" id="proActionBtn">Activar Demo Pro</button>
+      </div>
+      <p class="card-sub" style="margin-bottom:0;">Desbloquea presets DMX ilimitados, perfiles RAW multi-marca y calculadora avanzada.</p>
+    </div>
+  </main>
+
+  <main id="tab-tienda" class="tab-content">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Tienda Smart & Afiliados</span></div>
+      <p class="card-sub">Equipo recomendado compatible con tu configuración</p>
+      <div class="tool-btn" style="margin-bottom:10px;">
+        <strong>Sony E-Mount (28-75mm f/2.8 G2)</strong><br/>
+        <span style="font-size:12px; color:var(--muted);">Lente estándar para retrato y evento • Ver oferta</span>
+      </div>
+      <div class="tool-btn">
+        <strong>Filtros ND Variables (67mm / 82mm)</strong><br/>
+        <span style="font-size:12px; color:var(--muted);">Control de exposición para video en exteriores • Ver oferta</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="toolModal" onclick="this.classList.remove('open')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" style="margin-bottom:8px;">Herramienta</h3>
+      <p id="modalBody" style="font-size:14px; color:var(--muted); line-height:1.4; margin-bottom:16px;"></p>
+      <button class="btn-pro" style="width:100%; background:var(--accent); color:#fff;" onclick="document.getElementById('toolModal').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-item active" onclick="switchTab('dashboard', this)"><span>🎛️</span>Dashboard</button>
+    <button class="nav-item" onclick="switchTab('tienda', this)"><span>🛍️</span>Tienda</button>
+  </nav>
+
+  <script>
+    let isPro = false;
+    function switchTab(name, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      el.classList.add('active');
+    }
+    function openTool(title, text) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = text;
+      document.getElementById('toolModal').classList.add('open');
+    }
+    function togglePro() {
+      isPro = !isPro;
+      document.getElementById('planBadge').textContent = isPro ? '⭐ Versión Pro' : 'Plan Gratuito';
+      document.getElementById('proActionBtn').textContent = isPro ? 'Pro Activo' : 'Activar Demo Pro';
+    }
+  </script>
+</body>
+</html>
