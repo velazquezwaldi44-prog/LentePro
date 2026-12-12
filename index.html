@@ -43,10 +43,11 @@
       background: rgba(11, 12, 14, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .logo {
@@ -60,14 +61,17 @@
       color: var(--accent);
     }
 
-    .badge {
-      font-size: 0.7rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 3px 9px;
+    .header-amazon-btn {
+      background: var(--accent);
+      color: #000;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     /* Contenedor Principal */
@@ -156,7 +160,6 @@
       background: var(--red);
       color: #fff;
       border-color: var(--red);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
     }
 
     /* ================= 1. MONITOR EXTERNO HDMI / USB-C ================= */
@@ -179,52 +182,43 @@
       background: #000;
       border-radius: 12px;
       overflow: hidden;
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Luz de Recorte (Tally Light) encendida */
     .viewport-box.tally-on {
       border: 4px solid var(--red);
-      box-shadow: inset 0 0 22px rgba(239, 68, 68, 0.65), 0 0 18px rgba(239, 68, 68, 0.45);
+      box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.65);
     }
 
-    .tally-indicator {
+    .tally-badge {
       display: none;
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 25;
-      background: rgba(15, 17, 21, 0.82);
+      background: rgba(15, 17, 21, 0.85);
       border: 1px solid var(--red);
       color: #fff;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
       align-items: center;
       gap: 6px;
     }
 
-    .viewport-box.tally-on .tally-indicator {
+    .viewport-box.tally-on .tally-badge {
       display: flex;
     }
 
     .tally-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--red);
-      animation: blinkRec 1s infinite;
-    }
-
-    @keyframes blinkRec {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
     }
 
     .viewport-box.fullscreen-mode {
@@ -420,7 +414,45 @@
       margin-top: 10px;
     }
 
-    /* ================= 5. TIENDA / EQUIPO ================= */
+    /* ================= 5. TIENDA AMAZON / EQUIPO ================= */
+    .amazon-hero-banner {
+      background: linear-gradient(135deg, #232f3e, #131921);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .amazon-hero-banner h3 {
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .amazon-hero-banner p {
+      font-size: 0.78rem;
+      color: #d1d5db;
+    }
+
+    .tag-config-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag-config-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
     .gear-item {
       display: flex;
       justify-content: space-between;
@@ -506,7 +538,9 @@
 
   <header>
     <div class="logo">Lente<span>Pro</span></div>
-    <span class="badge">SUITE CREATOR</span>
+    <a id="topAmazonLink" class="header-amazon-btn" href="https://www.amazon.com/s?k=camera+photography+video+gear" target="_blank" rel="nofollow sponsored">
+      🛒 Entrar a Amazon
+    </a>
   </header>
 
   <main>
@@ -525,10 +559,9 @@
         </div>
 
         <div class="viewport-box" id="viewportBox">
-          <!-- Indicador de Luz de Recorte (Tally REC) -->
-          <div class="tally-indicator">
+          <div class="tally-badge">
             <span class="tally-dot"></span>
-            <span>REC / AL AIRE</span>
+            <span>REC</span>
           </div>
 
           <video id="hdmiVideo" autoplay playsinline muted style="display:none;"></video>
@@ -548,13 +581,13 @@
         <button class="exit-fs-btn" id="btnExitFs">Salir Pantalla Completa ✕</button>
 
         <div class="monitor-tools">
-          <button class="btn-secondary" id="btnTally">Luz Recorte (REC)</button>
+          <button class="btn-secondary" id="btnTally">Luz Recorte: OFF</button>
           <button class="btn-secondary" id="btnPeaking">Focus Peaking</button>
           <button class="btn-secondary" id="btnZebra">Zebra (95%)</button>
           <button class="btn-secondary" id="btnThirds">Tercios</button>
           <button class="btn-secondary" id="btnVertical">9:16 Reels</button>
           <button class="btn-secondary" id="btnMirror">Espejo</button>
-          <button class="btn-secondary" onclick="switchTab('tab-gear')" style="border-color: var(--accent); color: var(--accent);">+ Kit Conexión</button>
+          <button class="btn-secondary" onclick="switchTab('tab-gear')" style="border-color: var(--accent); color: var(--accent);">🛒 Tienda Amazon</button>
         </div>
       </div>
     </section>
@@ -653,18 +686,39 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 5: TIENDA / EQUIPO RECOMENDADO -->
+    <!-- PESTAÑA 5: TIENDA AMAZON / EQUIPO RECOMENDADO -->
     <section id="tab-gear" class="tab-view">
       <div class="card">
-        <h2>Equipo y Accesorios Recomendados</h2>
-        <p class="sub">Herramientas probadas en set para conectar tu cámara y mejorar tus producciones.</p>
+        <h2>Tienda Amazon LentePro</h2>
+        <p class="sub">Entra directamente a Amazon desde aquí o selecciona cualquiera de los accesorios recomendados.</p>
+
+        <!-- Acceso Directo General a Amazon -->
+        <div class="amazon-hero-banner">
+          <div>
+            <h3>Abrir Amazon Directo</h3>
+            <p>Busca cualquier cámara, lente o accesorio con tu enlace de afiliado activo.</p>
+          </div>
+          <a id="mainAmazonStoreBtn" class="gear-link" href="https://www.amazon.com/s?k=camera+photography+video+gear" target="_blank" rel="nofollow sponsored">
+            Ir a Amazon →
+          </a>
+        </div>
+
+        <!-- Configurador rápido de ID de Afiliado -->
+        <div class="tag-config-box">
+          <label style="font-size:0.78rem; color:var(--accent); font-weight:700;">Tu ID de Afiliado Amazon (Tracking ID):</label>
+          <div class="tag-config-row">
+            <input type="text" id="amazonTagInput" placeholder="Ej: lentepro-20" />
+            <button class="btn-primary" id="btnSaveTag">Guardar</button>
+          </div>
+          <span id="tagSavedMsg" style="font-size:0.72rem; color:var(--green); display:block; margin-top:4px;"></span>
+        </div>
 
         <div class="gear-item">
           <div class="gear-info">
             <h4>Capturadora HDMI a USB-C 4K/1080p</h4>
             <p>Convierte tu teléfono en monitor externo sin latencia.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_CAPTURADORA" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gear-link amazon-dynamic-link" data-query="hdmi+to+usb+c+capture+card+4k" href="https://www.amazon.com/s?k=hdmi+to+usb+c+capture+card+4k" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
         </div>
 
         <div class="gear-item">
@@ -672,7 +726,7 @@
             <h4>Cable HDMI / Micro HDMI Flexible</h4>
             <p>Ideal para cámaras mirrorless en gimbal o rig.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_CABLE_HDMI" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gear-link amazon-dynamic-link" data-query="ultra+thin+micro+hdmi+to+hdmi+cable" href="https://www.amazon.com/s?k=ultra+thin+micro+hdmi+to+hdmi+cable" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
         </div>
 
         <div class="gear-item">
@@ -680,7 +734,7 @@
             <h4>Soporte de Zapata Fría para Teléfono</h4>
             <p>Monta tu móvil encima de la cámara con ajuste de ángulo.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_SOPORTE" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gear-link amazon-dynamic-link" data-query="cold+shoe+phone+mount+monitor" href="https://www.amazon.com/s?k=cold+shoe+phone+mount+monitor" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
         </div>
 
         <div class="gear-item">
@@ -688,7 +742,7 @@
             <h4>Filtro ND Variable 2-400</h4>
             <p>Controla la luz en exteriores manteniendo apertura abierta.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_FILTRO_ND" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gear-link amazon-dynamic-link" data-query="variable+nd+filter+camera+lens" href="https://www.amazon.com/s?k=variable+nd+filter+camera+lens" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
         </div>
 
         <p class="affiliate-disclaimer">
@@ -717,8 +771,8 @@
       <span>Checklist</span>
     </button>
     <button class="nav-btn" data-target="tab-gear" onclick="switchTab('tab-gear')">
-      <span class="nav-icon">🎒</span>
-      <span>Equipo</span>
+      <span class="nav-icon">🛒</span>
+      <span>Amazon</span>
     </button>
   </nav>
 
@@ -860,13 +914,13 @@
       navigator.mediaDevices.addEventListener('devicechange', initExternalMonitor);
     }
 
-    // Luz de Recorte (Tally Light) Encender / Apagar
+    // Encender / Apagar Luz de Recorte (Tally)
     const btnTally = document.getElementById('btnTally');
     btnTally.addEventListener('click', () => {
       monState.tally = !monState.tally;
       btnTally.classList.toggle('tally-active', monState.tally);
       viewportBox.classList.toggle('tally-on', monState.tally);
-      btnTally.textContent = monState.tally ? 'Luz Recorte: ON' : 'Luz Recorte (REC)';
+      btnTally.textContent = monState.tally ? 'Luz Recorte: ON' : 'Luz Recorte: OFF';
     });
 
     function bindMonToggle(btnId, key, fn) {
@@ -1064,11 +1118,34 @@
 
     loadChecklist('mochila');
 
-    // Intento automático de conexión al abrir LentePro
-    window.addEventListener('DOMContentLoaded', () => {
-      if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
-        initExternalMonitor();
-      }
+    /* ================= 5. ENLACES AMAZON CON TRACKING ID ================= */
+    const amazonTagInput = document.getElementById('amazonTagInput');
+    const tagSavedMsg = document.getElementById('tagSavedMsg');
+
+    function applyAmazonTag(tag) {
+      const cleanTag = (tag || '').trim();
+      const tagParam = cleanTag ? `&tag=${encodeURIComponent(cleanTag)}` : '';
+
+      document.getElementById('topAmazonLink').href = `https://www.amazon.com/s?k=camera+photography+video+gear${tagParam}`;
+      document.getElementById('mainAmazonStoreBtn').href = `https://www.amazon.com/s?k=camera+photography+video+gear${tagParam}`;
+
+      document.querySelectorAll('.amazon-dynamic-link').forEach(link => {
+        const q = link.getAttribute('data-query');
+        link.href = `https://www.amazon.com/s?k=${q}${tagParam}`;
+      });
+    }
+
+    const savedAmazonTag = localStorage.getItem('lentepro_amazon_tag') || '';
+    if (savedAmazonTag) {
+      amazonTagInput.value = savedAmazonTag;
+      applyAmazonTag(savedAmazonTag);
+    }
+
+    document.getElementById('btnSaveTag').addEventListener('click', () => {
+      const val = amazonTagInput.value.trim();
+      localStorage.setItem('lentepro_amazon_tag', val);
+      applyAmazonTag(val);
+      tagSavedMsg.textContent = val ? `ID "${val}" aplicado a todos los enlaces de Amazon.` : 'ID eliminado.';
     });
   </script>
 </body>
