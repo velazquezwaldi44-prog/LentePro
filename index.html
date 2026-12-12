@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LentePro — Suite para Fotógrafos y Videógrafos</title>
+  <title>LentePro — Monitor de Luz y Set</title>
   <style>
     :root {
-      --bg: #0b0c0e;
-      --surface: #14161b;
-      --surface-2: #1e222a;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
+      --bg: #08090c;
+      --panel: #111319;
+      --btn-bg: #191c24;
+      --gold: #f59e0b;
+      --gold-dim: rgba(245, 158, 11, 0.16);
       --green: #10b981;
-      --red: #ef4444;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --border: rgba(255, 255, 255, 0.09);
@@ -22,7 +21,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -30,970 +29,844 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 72px;
+      padding-bottom: 84px;
     }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(11, 12, 14, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.6px;
-      color: var(--text);
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* Vistas */
     main {
-      flex: 1;
-      width: 100%;
-      max-width: 780px;
+      max-width: 520px;
       margin: 0 auto;
       padding: 14px;
     }
 
-    .tab-view {
+    .tab-page {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
-    .tab-view.active {
+    .tab-page.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--surface);
+    .card-box {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--accent);
-    }
-
-    .card p.sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    /* ================= MONITOR EXTERNO HDMI ================= */
-    .monitor-controls-top {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    select, input[type="number"], input[type="text"] {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      width: 100%;
-    }
-
-    .monitor-controls-top select {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #000;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .btn-secondary.active {
-      background: var(--green);
-      color: #042f1e;
-      border-color: var(--green);
-    }
-
-    .viewport-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .viewport-box.fullscreen-mode {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      aspect-ratio: unset;
-      border-radius: 0;
-    }
-
-    canvas#monitorCanvas {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    canvas.mirrored {
-      transform: scaleX(-1);
-    }
-
-    .guides-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .grid-thirds {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.25) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.25) 1px, transparent 1px);
-      background-size: 33.333% 33.333%;
-    }
-
-    .guide-9-16 {
-      height: 94%;
-      aspect-ratio: 9 / 16;
-      border: 2px dashed rgba(245, 158, 11, 0.9);
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
-    }
-
-    .monitor-status {
-      position: absolute;
-      text-align: center;
-      padding: 16px;
-      max-width: 300px;
-      background: rgba(15, 17, 21, 0.88);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .monitor-status h4 {
-      color: var(--accent);
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-    }
-
-    .monitor-status p {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .monitor-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .exit-fs-btn {
-      display: none;
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 70;
-      background: rgba(0, 0, 0, 0.75);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .viewport-box.fullscreen-mode + .exit-fs-btn,
-    .exit-fs-btn.visible {
-      display: block;
-    }
-
-    /* ================= MONITOR DE LUZ ================= */
-    .light-meter-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .metric-box {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 12px 8px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    .metric-box span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .metric-box strong {
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-
-    .light-preview {
-      width: 100%;
-      height: 150px;
-      background: #000;
-      border-radius: 10px;
-      object-fit: cover;
-      margin-top: 10px;
-      border: 1px solid var(--border);
-    }
-
-    /* ================= CALCULADORA ND ================= */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .nd-result {
-      background: var(--surface-2);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    .nd-result .big-time {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 4px 0;
-    }
-
-    /* ================= CHECKLIST ================= */
-    .checklist-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface-2);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-
-    .check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-    }
-
-    .check-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .add-check-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* ================= TIENDA / EQUIPO ================= */
-    .gear-item {
+    /* Cabecera superior */
+    .top-status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--surface-2);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
 
-    .gear-info h4 {
-      font-size: 0.92rem;
-      margin-bottom: 3px;
-    }
-
-    .gear-info p {
+    .top-status-bar span.title {
       font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .live-status i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Visor Principal Azul / Cámara */
+    .visor-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #20689c 0%, #0e314f 62%, #071929 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visor-frame.show-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+    }
+
+    video#camFeed {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    video#camFeed.flipped {
+      transform: scaleX(-1);
+    }
+
+    .rim-light-effect {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hud-chip-left, .hud-chip-right {
+      position: absolute;
+      top: 12px;
+      z-index: 10;
+      background: rgba(10, 12, 16, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hud-chip-left { left: 12px; }
+    .hud-chip-right { right: 12px; }
+
+    .lens-emblem {
+      position: relative;
+      z-index: 5;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(12, 15, 22, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .lens-emblem-core {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f59e0b, #2563eb 75%);
+      border: 2px solid rgba(245, 158, 11, 0.75);
+    }
+
+    .cta-open-cam {
+      position: absolute;
+      bottom: 24px;
+      z-index: 12;
+      background: rgba(14, 16, 22, 0.9);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 4 Botones debajo del visor */
+    .actions-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .action-tile {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .action-tile.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: #fff;
+    }
+
+    /* Presets */
+    .presets-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      scrollbar-width: none;
+    }
+    .presets-strip::-webkit-scrollbar { display: none; }
+
+    .preset-chip {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-chip.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* Sliders */
+    .slider-section {
+      margin-top: 16px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .slider-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-number {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Botón compacto Encender/Apagar Luz de Recorte */
+    .rim-power-pill {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rim-power-pill.is-off {
+      background: var(--btn-bg);
+      border-color: var(--border);
       color: var(--muted);
     }
 
-    .gear-link {
-      background: var(--accent);
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #2b303c;
+      outline: none;
+    }
+
+    input[type="range"].track-kelvin {
+      background: linear-gradient(to right, #f59e0b, #fef3c7, #93c5fd);
+    }
+
+    input[type="range"].track-rgb {
+      background: linear-gradient(to right, #ef4444, #f59e0b, #10b981, #06b6d4, #3b82f6, #d946ef);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid #fff;
+      cursor: pointer;
+    }
+
+    .slider-labels-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ================= ESTILOS DE OTRAS PESTAÑAS ================= */
+    h3.gold-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    p.desc-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    select, input[type="text"] {
+      background: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      width: 100%;
+    }
+
+    .gold-btn {
+      background: var(--gold);
       color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 8px 12px;
-      border-radius: 8px;
+      display: inline-block;
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .affiliate-disclaimer {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    .item-row {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    /* Navegación Inferior */
-    nav.bottom-nav {
+    .item-row h4 { font-size: 0.9rem; margin-bottom: 3px; }
+    .item-row p { font-size: 0.76rem; color: var(--muted); }
+
+    .check-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--btn-bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+    .check-line input { width: 18px; height: 18px; accent-color: var(--gold); }
+    .check-line.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* Barra de navegación inferior exacta */
+    nav.bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(18, 20, 25, 0.96);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: rgba(12, 13, 17, 0.96);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
+      padding: 8px 4px 10px;
     }
 
-    .nav-btn {
+    .nav-tab {
       background: none;
       border: none;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 0.68rem;
+      gap: 4px;
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 6px 2px;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
+    .nav-tab.active {
+      color: var(--gold);
     }
 
-    .nav-icon {
-      font-size: 1.15rem;
+    .nav-tab .icon {
+      font-size: 1.2rem;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">Lente<span>Pro</span></div>
-    <span class="badge">EDICIÓN CREATOR</span>
-  </header>
-
   <main>
-    <!-- PESTAÑA 1: MONITOR EXTERNO HDMI / USB-C -->
-    <section id="tab-monitor" class="tab-view active">
-      <div class="card">
-        <h2>Monitor Externo Universal (HDMI / USB-C)</h2>
-        <p class="sub">Conecta cualquier cámara (Sony, Canon, Nikon, Fuji, Panasonic) con una capturadora HDMI a USB-C.</p>
-
-        <div class="monitor-controls-top">
-          <select id="cameraSelect">
-            <option value="">Detectando fuentes de video...</option>
-          </select>
-          <button class="btn-primary" id="btnFullscreen">Pantalla Completa</button>
+    <!-- 1. LUZ & SET -->
+    <section id="page-luz" class="tab-page active">
+      <div class="card-box">
+        <div class="top-status-bar">
+          <span class="title">MONITOR DE LUZ EN VIVO</span>
+          <span class="live-status"><i></i> <span id="liveLabel">En Vivo (Cámara)</span></span>
         </div>
 
-        <div class="viewport-box" id="viewportBox">
-          <video id="hdmiVideo" autoplay playsinline muted style="display:none;"></video>
-          <canvas id="monitorCanvas"></canvas>
+        <div class="visor-frame show-grid" id="visorFrame">
+          <div class="hud-chip-left" id="hudChip">5600K • 85%</div>
+          <div class="hud-chip-right">ESTABLE</div>
 
-          <div class="guides-overlay">
-            <div id="thirdsGuide" class="grid-thirds" style="display:none;"></div>
-            <div id="verticalGuide" class="guide-9-16" style="display:none;"></div>
+          <video id="camFeed" autoplay playsinline muted></video>
+          <div class="rim-light-effect" id="rimEffect"></div>
+
+          <div class="lens-emblem" id="lensEmblem">
+            <div class="lens-emblem-core"></div>
           </div>
 
-          <div id="monitorStatus" class="monitor-status">
-            <h4>Esperando señal de cámara</h4>
-            <p>Conecta tu capturadora HDMI-USB y presiona "Iniciar Monitor".</p>
-            <button class="btn-primary" id="btnStartMonitor" style="margin-top:10px;">Iniciar Monitor</button>
-          </div>
+          <button class="cta-open-cam" id="btnMainCam">📷 Abrir Cámara en Vivo</button>
         </div>
-        <button class="exit-fs-btn" id="btnExitFs">Salir Pantalla Completa ✕</button>
 
-        <div class="monitor-tools">
-          <button class="btn-secondary" id="btnPeaking">Focus Peaking</button>
-          <button class="btn-secondary" id="btnZebra">Zebra (95%)</button>
-          <button class="btn-secondary" id="btnThirds">Tercios</button>
-          <button class="btn-secondary" id="btnVertical">9:16 Reels</button>
-          <button class="btn-secondary" id="btnMirror">Espejo</button>
-          <button class="btn-secondary" onclick="switchTab('tab-gear')" style="border-color: var(--accent); color: var(--accent);">+ Kit Conexión</button>
+        <!-- 4 Botones exactos -->
+        <div class="actions-row-4">
+          <button class="action-tile" id="btnToggleCam">
+            <span>▶️</span>
+            <span id="camBtnLabel">Encender</span>
+          </button>
+          <button class="action-tile" id="btnFlip">
+            <span>🔄</span>
+            <span>Girar</span>
+          </button>
+          <button class="action-tile active" id="btnGrid">
+            <span>#</span>
+            <span>Rejilla</span>
+          </button>
+          <button class="action-tile" id="btnSnap">
+            <span>📸</span>
+            <span>Captura</span>
+          </button>
+        </div>
+
+        <!-- Presets -->
+        <div class="presets-strip">
+          <button class="preset-chip active" onclick="setLightPreset(5600, 85, 56, this)">☀️ Luz Día</button>
+          <button class="preset-chip" onclick="setLightPreset(3200, 70, 20, this)">🕯️ Cálido</button>
+          <button class="preset-chip" onclick="setLightPreset(6200, 90, 85, this)">🟣 Cine Neón</button>
+          <button class="preset-chip" onclick="setLightPreset(4500, 60, 40, this)">🎙️ Podcast</button>
+        </div>
+
+        <!-- Key Light -->
+        <div class="slider-section">
+          <div class="slider-top">
+            <span class="slider-name">☀️ Key Light (Exposición / Intensidad)</span>
+            <span class="slider-number" id="txtKey">85%</span>
+          </div>
+          <input type="range" id="rangeKey" min="0" max="100" value="85" />
+          <div class="slider-labels-bottom"><span>0%</span><span>100%</span></div>
+        </div>
+
+        <!-- Temperatura de Color -->
+        <div class="slider-section">
+          <div class="slider-top">
+            <span class="slider-name">🌡️ Temperatura de Color (Balance Kelvin)</span>
+            <span class="slider-number" id="txtKelvin">5600K</span>
+          </div>
+          <input type="range" class="track-kelvin" id="rangeKelvin" min="2700" max="6500" step="100" value="5600" />
+          <div class="slider-labels-bottom"><span>2700K</span><span>6500K</span></div>
+        </div>
+
+        <!-- Luz de Recorte (RGB Rim) con Apagado/Encendido -->
+        <div class="slider-section">
+          <div class="slider-top">
+            <span class="slider-name">🎨 Luz de Recorte (RGB Rim)</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="rim-power-pill" id="btnRimPower">Encendida</button>
+              <span class="slider-number" id="txtRim">56%</span>
+            </div>
+          </div>
+          <input type="range" class="track-rgb" id="rangeRim" min="0" max="100" value="56" />
+          <div class="slider-labels-bottom"><span>Rojo / Ámbar</span><span>Cian / Azul / Magenta</span></div>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: MONITOR DE LUZ EN VIVO -->
-    <section id="tab-light" class="tab-view">
-      <div class="card">
-        <h2>Exposímetro y Monitor de Luz en Vivo</h2>
-        <p class="sub">Mide la intensidad de luz de la escena con la cámara de tu teléfono para calcular exposición rápida.</p>
+    <!-- 2. MOCHILA -->
+    <section id="page-mochila" class="tab-page">
+      <div class="card-box">
+        <h3 class="gold-title">Mochila y Conexión de Cámara</h3>
+        <p class="desc-text">Al conectar una capturadora HDMI a USB-C, LentePro la detecta automáticamente al encender la cámara.</p>
+        <div class="check-line"><input type="checkbox" checked /><span>Salida HDMI limpia activada en cámara (Info Display: OFF)</span></div>
+        <div class="check-line"><input type="checkbox" /><span>Capturadora HDMI a USB-C conectada al teléfono</span></div>
+        <div class="check-line"><input type="checkbox" /><span>Baterías de cámara y luces al 100%</span></div>
+        <div class="check-line"><input type="checkbox" /><span>Tarjetas SD formateadas</span></div>
+      </div>
+    </section>
 
-        <button class="btn-primary" id="btnStartLight" style="width:100%;">Activar Sensor de Luz</button>
-        <video id="lightVideo" class="light-preview" autoplay playsinline muted style="display:none;"></video>
-
-        <div class="light-meter-grid">
-          <div class="metric-box">
-            <span>Nivel de Luz</span>
-            <strong id="luxValue">--</strong>
-          </div>
-          <div class="metric-box">
-            <span>Valor EV</span>
-            <strong id="evValue">--</strong>
-          </div>
-          <div class="metric-box">
-            <span>Sugerencia (f/2.8)</span>
-            <strong id="shutterSuggestion">--</strong>
-          </div>
+    <!-- 3. CÁLCULOS -->
+    <section id="page-calculos" class="tab-page">
+      <div class="card-box">
+        <h3 class="gold-title">Calculadora de Filtros ND</h3>
+        <p class="desc-text">Calcula el tiempo de exposición al usar filtros de densidad neutra.</p>
+        <label style="font-size:0.8rem; color:var(--muted);">Velocidad sin filtro</label>
+        <select id="ndBase" style="margin:6px 0 12px;">
+          <option value="0.002">1/500 s</option>
+          <option value="0.004">1/250 s</option>
+          <option value="0.008">1/125 s</option>
+          <option value="0.0166">1/60 s</option>
+          <option value="0.0333" selected>1/30 s</option>
+          <option value="0.125">1/8 s</option>
+          <option value="0.5">1/2 s</option>
+          <option value="1">1 seg</option>
+        </select>
+        <label style="font-size:0.8rem; color:var(--muted);">Filtro ND</label>
+        <select id="ndStops" style="margin:6px 0 14px;">
+          <option value="1">ND2 (1 paso)</option>
+          <option value="2">ND4 (2 pasos)</option>
+          <option value="3" selected>ND8 (3 pasos)</option>
+          <option value="4">ND16 (4 pasos)</option>
+          <option value="6">ND64 (6 pasos)</option>
+          <option value="10">ND1000 (10 pasos)</option>
+        </select>
+        <div style="background:var(--btn-bg); padding:16px; border-radius:12px; text-align:center; border:1px solid rgba(245,158,11,0.35);">
+          <span style="font-size:0.78rem; color:var(--muted);">Tiempo de exposición recomendado:</span>
+          <div id="ndResult" style="font-size:1.7rem; font-weight:800; color:var(--gold); margin-top:4px;">1/4 s</div>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 3: CALCULADORA FILTROS ND -->
-    <section id="tab-nd" class="tab-view">
-      <div class="card">
-        <h2>Calculadora de Filtros ND</h2>
-        <p class="sub">Calcula el tiempo de exposición exacto al montar filtros de densidad neutra.</p>
-
-        <div class="form-group">
-          <label>Velocidad sin filtro (en segundos, ej: 0.01 para 1/100s o 2 para 2s)</label>
-          <select id="baseShutter">
-            <option value="0.001">1/1000 s</option>
-            <option value="0.002">1/500 s</option>
-            <option value="0.004">1/250 s</option>
-            <option value="0.008">1/125 s</option>
-            <option value="0.0166">1/60 s</option>
-            <option value="0.0333" selected>1/30 s</option>
-            <option value="0.0666">1/15 s</option>
-            <option value="0.125">1/8 s</option>
-            <option value="0.25">1/4 s</option>
-            <option value="0.5">1/2 s</option>
-            <option value="1">1 segundo</option>
-            <option value="2">2 segundos</option>
-            <option value="5">5 segundos</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Filtro ND instalado</label>
-          <select id="ndStops">
-            <option value="1">ND2 (1 paso)</option>
-            <option value="2">ND4 (2 pasos)</option>
-            <option value="3" selected>ND8 (3 pasos)</option>
-            <option value="4">ND16 (4 pasos)</option>
-            <option value="5">ND32 (5 pasos)</option>
-            <option value="6">ND64 (6 pasos)</option>
-            <option value="10">ND1000 (10 pasos)</option>
-          </select>
-        </div>
-
-        <div class="nd-result">
-          <span style="font-size:0.8rem; color:var(--muted);">Tiempo de exposición recomendado:</span>
-          <div class="big-time" id="ndOutput">1/4 s</div>
-          <button class="btn-primary" id="btnNdTimer" style="margin-top:8px;">Iniciar Temporizador</button>
-          <div id="timerDisplay" style="margin-top:8px; font-weight:700; color:var(--green);"></div>
+    <!-- 4. CHECKLIST -->
+    <section id="page-checklist" class="tab-page">
+      <div class="card-box">
+        <h3 class="gold-title">Checklist de Sesión</h3>
+        <p class="desc-text">Verifica tu lista antes de empezar a grabar.</p>
+        <div id="todoList"></div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <input type="text" id="todoInput" placeholder="Nueva tarea..." />
+          <button class="gold-btn" id="btnAddTodo">+</button>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 4: CHECKLISTS DE PRODUCCIÓN -->
-    <section id="tab-checklist" class="tab-view">
-      <div class="card">
-        <h2>Checklists de Rodaje y Sesión</h2>
-        <p class="sub">Verifica tu equipo antes de salir al set. Se guarda automáticamente en tu dispositivo.</p>
+    <!-- 5. TIENDA AMAZON -->
+    <section id="page-tienda" class="tab-page">
+      <div class="card-box">
+        <h3 class="gold-title">Tienda LentePro en Amazon</h3>
+        <p class="desc-text">Accede directo a Amazon para ver los precios actualizados y equipar tu cámara.</p>
 
-        <div class="checklist-tabs">
-          <button class="btn-secondary active" onclick="loadChecklist('mochila', this)">Mochila</button>
-          <button class="btn-secondary" onclick="loadChecklist('camara', this)">Set Cámara</button>
-          <button class="btn-secondary" onclick="loadChecklist('audio', this)">Audio / Luces</button>
+        <div class="item-row" style="border-color: var(--gold);">
+          <div>
+            <h4>Entrar a Amazon Directo</h4>
+            <p>Explora cámaras, lentes e iluminación en Amazon.</p>
+          </div>
+          <a class="gold-btn amz-tracked" data-q="camera+photography+video+gear" href="#" target="_blank" rel="nofollow sponsored">Abrir Amazon</a>
         </div>
 
-        <div id="checklistContainer"></div>
-
-        <div class="add-check-row">
-          <input type="text" id="newCheckInput" placeholder="Añadir ítem personalizado..." />
-          <button class="btn-primary" id="btnAddCheck">+</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 5: TIENDA / EQUIPO RECOMENDADO -->
-    <section id="tab-gear" class="tab-view">
-      <div class="card">
-        <h2>Equipo y Accesorios Recomendados</h2>
-        <p class="sub">Herramientas probadas en set para conectar tu cámara y mejorar tus producciones.</p>
-
-        <div class="gear-item">
-          <div class="gear-info">
+        <div class="item-row">
+          <div>
             <h4>Capturadora HDMI a USB-C 4K/1080p</h4>
-            <p>Convierte tu teléfono en monitor externo sin latencia.</p>
+            <p>Conecta tu cámara al teléfono como monitor externo.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_CAPTURADORA" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gold-btn amz-tracked" data-q="hdmi+to+usb+c+capture+card+4k" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
         </div>
 
-        <div class="gear-item">
-          <div class="gear-info">
-            <h4>Cable HDMI / Micro HDMI Flexible</h4>
-            <p>Ideal para cámaras mirrorless en gimbal o rig.</p>
+        <div class="item-row">
+          <div>
+            <h4>Cable Micro / Mini / Full HDMI Flexible</h4>
+            <p>Cable delgado ideal para gimbal y cámaras mirrorless.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_CABLE_HDMI" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gold-btn amz-tracked" data-q="thin+micro+hdmi+to+hdmi+cable" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
         </div>
 
-        <div class="gear-item">
-          <div class="gear-info">
+        <div class="item-row">
+          <div>
             <h4>Soporte de Zapata Fría para Teléfono</h4>
-            <p>Monta tu móvil encima de la cámara con ajuste de ángulo.</p>
+            <p>Monta tu móvil encima de la cámara.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_SOPORTE" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gold-btn amz-tracked" data-q="cold+shoe+phone+mount" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
         </div>
 
-        <div class="gear-item">
-          <div class="gear-info">
-            <h4>Filtro ND Variable 2-400</h4>
-            <p>Controla la luz en exteriores manteniendo apertura abierta.</p>
+        <div class="item-row">
+          <div>
+            <h4>Luz LED RGB de Recorte Portátil</h4>
+            <p>Temperatura bicolor y espectro RGB completo.</p>
           </div>
-          <a class="gear-link" href="TU_ENLACE_AFILIADO_FILTRO_ND" target="_blank" rel="nofollow sponsored">Ver en Amazon</a>
+          <a class="gold-btn amz-tracked" data-q="rgb+video+light+camera" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
         </div>
 
-        <p class="affiliate-disclaimer">
-          Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
+        <p style="font-size:0.72rem; color:var(--muted); margin-top:12px; line-height:1.4;">
+          Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios se muestran directamente en Amazon.
         </p>
       </div>
     </section>
   </main>
 
   <!-- Barra de Navegación Inferior -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="tab-monitor" onclick="switchTab('tab-monitor')">
-      <span class="nav-icon">🖥️</span>
-      <span>Monitor</span>
+  <nav class="bottom-bar">
+    <button class="nav-tab active" onclick="goTab('page-luz', this)">
+      <span class="icon">☀️</span>
+      <span>Luz & Set</span>
     </button>
-    <button class="nav-btn" data-target="tab-light" onclick="switchTab('tab-light')">
-      <span class="nav-icon">☀️</span>
-      <span>Luz</span>
+    <button class="nav-tab" onclick="goTab('page-mochila', this)">
+      <span class="icon">📷</span>
+      <span>Mochila</span>
     </button>
-    <button class="nav-btn" data-target="tab-nd" onclick="switchTab('tab-nd')">
-      <span class="nav-icon">🕶️</span>
-      <span>Filtros ND</span>
+    <button class="nav-tab" onclick="goTab('page-calculos', this)">
+      <span class="icon">🧮</span>
+      <span>Cálculos</span>
     </button>
-    <button class="nav-btn" data-target="tab-checklist" onclick="switchTab('tab-checklist')">
-      <span class="nav-icon">✅</span>
+    <button class="nav-tab" onclick="goTab('page-checklist', this)">
+      <span class="icon">☑️</span>
       <span>Checklist</span>
     </button>
-    <button class="nav-btn" data-target="tab-gear" onclick="switchTab('tab-gear')">
-      <span class="nav-icon">🎒</span>
-      <span>Equipo</span>
+    <button class="nav-tab" onclick="goTab('page-tienda', this)">
+      <span class="icon">🛍️</span>
+      <span>Tienda</span>
     </button>
   </nav>
 
   <script>
-    /* ================= NAVEGACIÓN DE PESTAÑAS ================= */
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      const activeBtn = document.querySelector(`.nav-btn[data-target="${tabId}"]`);
-      if (activeBtn) activeBtn.classList.add('active');
+    /* =====================================================================
+       PON AQUÍ TU CÓDIGO DE AFILIADO DE AMAZON (EL QUE TERMINA EN -20)
+       Ejemplo: const AMAZON_AFFILIATE_TAG = 'lentepro-20';
+    ===================================================================== */
+    const AMAZON_AFFILIATE_TAG = 'TU_ID_DE_AMAZON-20';
+
+    function initAmazonLinks() {
+      const tagParam = AMAZON_AFFILIATE_TAG && !AMAZON_AFFILIATE_TAG.includes('TU_ID')
+        ? `&tag=${encodeURIComponent(AMAZON_AFFILIATE_TAG.trim())}`
+        : '';
+      document.querySelectorAll('.amz-tracked').forEach(link => {
+        const q = link.getAttribute('data-q');
+        link.href = `https://www.amazon.com/s?k=${q}${tagParam}`;
+      });
+    }
+    initAmazonLinks();
+
+    /* ================= NAVEGACIÓN ================= */
+    function goTab(pageId, el) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      el.classList.add('active');
     }
 
-    /* ================= 1. MONITOR EXTERNO HDMI ================= */
-    const hdmiVideo = document.getElementById('hdmiVideo');
-    const monitorCanvas = document.getElementById('monitorCanvas');
-    const mCtx = monitorCanvas.getContext('2d', { willReadFrequently: true });
-    const cameraSelect = document.getElementById('cameraSelect');
-    const monitorStatus = document.getElementById('monitorStatus');
+    /* ================= CÁMARA Y DETECCIÓN AUTOMÁTICA HDMI ================= */
+    const camFeed = document.getElementById('camFeed');
+    const btnMainCam = document.getElementById('btnMainCam');
+    const btnToggleCam = document.getElementById('btnToggleCam');
+    const camBtnLabel = document.getElementById('camBtnLabel');
+    const lensEmblem = document.getElementById('lensEmblem');
+    const visorFrame = document.getElementById('visorFrame');
+    const rimEffect = document.getElementById('rimEffect');
 
-    const monState = {
-      peaking: false,
-      zebra: false,
-      thirds: false,
-      vertical: false,
-      mirror: false,
-      stream: null
-    };
+    let streamRef = null;
+    let isFlipped = false;
+    let isRimOn = true;
 
-    async function keepScreenAwake() {
+    async function startCameraOrHdmi() {
+      stopCamera();
       try {
-        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
-      } catch (e) {}
-    }
-
-    async function initExternalMonitor() {
-      try {
-        const tempStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        tempStream.getTracks().forEach(t => t.stop());
+        const temp = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        temp.getTracks().forEach(t => t.stop());
 
         const devices = await navigator.mediaDevices.enumerateDevices();
-        const inputs = devices.filter(d => d.kind === 'videoinput');
+        const videoInputs = devices.filter(d => d.kind === 'videoinput');
+        const hdmiInput = videoInputs.find(d => /usb|hdmi|cam link|capture|uvc|external/i.test(d.label));
 
-        cameraSelect.innerHTML = '';
-        inputs.forEach((dev, i) => {
-          const opt = document.createElement('option');
-          opt.value = dev.deviceId;
-          opt.text = dev.label || `Fuente de Video ${i + 1}`;
-          cameraSelect.appendChild(opt);
-        });
+        const constraints = hdmiInput
+          ? { video: { deviceId: { exact: hdmiInput.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }
+          : { video: { facingMode: 'environment' }, audio: false };
 
-        const hdmiCam = inputs.find(d => /usb|hdmi|cam link|capture|uvc|external/i.test(d.label));
-        const chosenId = hdmiCam ? hdmiCam.deviceId : inputs[0]?.deviceId;
+        streamRef = await navigator.mediaDevices.getUserMedia(constraints);
+        camFeed.srcObject = streamRef;
+        camFeed.style.display = 'block';
+        await camFeed.play();
 
-        if (chosenId) {
-          cameraSelect.value = chosenId;
-          startHdmiStream(chosenId);
-        }
-      } catch (err) {
-        monitorStatus.querySelector('h4').textContent = 'Permiso requerido';
-        monitorStatus.querySelector('p').textContent = 'Permite el acceso a cámara para leer la capturadora USB.';
-      }
-    }
-
-    async function startHdmiStream(deviceId) {
-      if (monState.stream) {
-        monState.stream.getTracks().forEach(t => t.stop());
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            deviceId: { exact: deviceId },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
-            frameRate: { ideal: 60 }
-          },
-          audio: false
-        });
-
-        monState.stream = stream;
-        hdmiVideo.srcObject = stream;
-        await hdmiVideo.play();
-
-        monitorCanvas.width = hdmiVideo.videoWidth || 1280;
-        monitorCanvas.height = hdmiVideo.videoHeight || 720;
-        monitorStatus.style.display = 'none';
-        keepScreenAwake();
-        renderMonitorFrame();
+        btnMainCam.style.display = 'none';
+        lensEmblem.style.display = 'none';
+        btnToggleCam.classList.add('active');
+        camBtnLabel.textContent = 'Apagar';
+        document.getElementById('liveLabel').textContent = hdmiInput ? 'En Vivo (HDMI)' : 'En Vivo (Cámara)';
       } catch (e) {
-        monitorStatus.style.display = 'block';
-        monitorStatus.querySelector('h4').textContent = 'Sin señal detectada';
-        monitorStatus.querySelector('p').textContent = 'Revisa el cable HDMI y la conexión USB-C.';
+        alert('Conecta tu capturadora HDMI-USB o autoriza el permiso de cámara.');
       }
     }
 
-    function renderMonitorFrame() {
-      if (!monState.stream) return;
-
-      const w = monitorCanvas.width;
-      const h = monitorCanvas.height;
-      mCtx.drawImage(hdmiVideo, 0, 0, w, h);
-
-      if (monState.peaking || monState.zebra) {
-        const frame = mCtx.getImageData(0, 0, w, h);
-        const data = frame.data;
-
-        for (let y = 1; y < h - 1; y++) {
-          for (let x = 1; x < w - 1; x++) {
-            const i = (y * w + x) * 4;
-            const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-
-            if (monState.zebra && luma > 242 && ((x + y) % 8 < 4)) {
-              data[i] = 239; data[i + 1] = 68; data[i + 2] = 68;
-            }
-
-            if (monState.peaking) {
-              const lumaR = 0.299 * data[i + 4] + 0.587 * data[i + 5] + 0.114 * data[i + 6];
-              const dIdx = i + w * 4;
-              const lumaD = 0.299 * data[dIdx] + 0.587 * data[dIdx + 1] + 0.114 * data[dIdx + 2];
-              if (Math.abs(luma - lumaR) + Math.abs(luma - lumaD) > 55) {
-                data[i] = 16; data[i + 1] = 255; data[i + 2] = 110;
-              }
-            }
-          }
-        }
-        mCtx.putImageData(frame, 0, 0);
+    function stopCamera() {
+      if (streamRef) {
+        streamRef.getTracks().forEach(t => t.stop());
+        streamRef = null;
       }
-
-      requestAnimationFrame(renderMonitorFrame);
+      camFeed.style.display = 'none';
+      btnMainCam.style.display = 'inline-flex';
+      lensEmblem.style.display = 'flex';
+      btnToggleCam.classList.remove('active');
+      camBtnLabel.textContent = 'Encender';
+      document.getElementById('liveLabel').textContent = 'En Vivo (Cámara)';
     }
 
-    document.getElementById('btnStartMonitor').addEventListener('click', initExternalMonitor);
-    cameraSelect.addEventListener('change', e => startHdmiStream(e.target.value));
+    btnMainCam.addEventListener('click', startCameraOrHdmi);
+    btnToggleCam.addEventListener('click', () => {
+      if (streamRef) stopCamera();
+      else startCameraOrHdmi();
+    });
+
     if (navigator.mediaDevices) {
-      navigator.mediaDevices.addEventListener('devicechange', initExternalMonitor);
-    }
-
-    function bindMonToggle(btnId, key, fn) {
-      const btn = document.getElementById(btnId);
-      btn.addEventListener('click', () => {
-        monState[key] = !monState[key];
-        btn.classList.toggle('active', monState[key]);
-        if (fn) fn(monState[key]);
+      navigator.mediaDevices.addEventListener('devicechange', () => {
+        if (streamRef) startCameraOrHdmi();
       });
     }
 
-    bindMonToggle('btnPeaking', 'peaking');
-    bindMonToggle('btnZebra', 'zebra');
-    bindMonToggle('btnThirds', 'thirds', on => {
-      document.getElementById('thirdsGuide').style.display = on ? 'block' : 'none';
-    });
-    bindMonToggle('btnVertical', 'vertical', on => {
-      document.getElementById('verticalGuide').style.display = on ? 'block' : 'none';
-    });
-    bindMonToggle('btnMirror', 'mirror', on => {
-      monitorCanvas.classList.toggle('mirrored', on);
+    document.getElementById('btnFlip').addEventListener('click', function() {
+      isFlipped = !isFlipped;
+      camFeed.classList.toggle('flipped', isFlipped);
+      this.classList.toggle('active', isFlipped);
     });
 
-    const viewportBox = document.getElementById('viewportBox');
-    const btnExitFs = document.getElementById('btnExitFs');
-    document.getElementById('btnFullscreen').addEventListener('click', () => {
-      viewportBox.classList.add('fullscreen-mode');
-      btnExitFs.classList.add('visible');
-    });
-    btnExitFs.addEventListener('click', () => {
-      viewportBox.classList.remove('fullscreen-mode');
-      btnExitFs.classList.remove('visible');
+    document.getElementById('btnGrid').addEventListener('click', function() {
+      visorFrame.classList.toggle('show-grid');
+      this.classList.toggle('active');
     });
 
-    /* ================= 2. MONITOR DE LUZ EN VIVO ================= */
-    const lightVideo = document.getElementById('lightVideo');
-    const lightCanvas = document.createElement('canvas');
-    const lCtx = lightCanvas.getContext('2d');
-    let lightRunning = false;
-
-    document.getElementById('btnStartLight').addEventListener('click', async () => {
-      if (lightRunning) return;
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false
-        });
-        lightVideo.srcObject = stream;
-        lightVideo.style.display = 'block';
-        await lightVideo.play();
-        lightRunning = true;
-        measureLightLoop();
-      } catch (e) {
-        alert('No se pudo acceder a la cámara para medir luz.');
-      }
+    document.getElementById('btnSnap').addEventListener('click', () => {
+      if (!streamRef) return alert('Primero abre la cámara en vivo.');
+      const c = document.createElement('canvas');
+      c.width = camFeed.videoWidth || 1280;
+      c.height = camFeed.videoHeight || 720;
+      c.getContext('2d').drawImage(camFeed, 0, 0);
+      const a = document.createElement('a');
+      a.download = `LentePro_${Date.now()}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
     });
 
-    function measureLightLoop() {
-      if (!lightRunning) return;
-      lightCanvas.width = 64;
-      lightCanvas.height = 64;
-      lCtx.drawImage(lightVideo, 0, 0, 64, 64);
-      const pixels = lCtx.getImageData(0, 0, 64, 64).data;
+    /* ================= SLIDERS Y LUZ DE RECORTE ON/OFF ================= */
+    const rangeKey = document.getElementById('rangeKey');
+    const rangeKelvin = document.getElementById('rangeKelvin');
+    const rangeRim = document.getElementById('rangeRim');
+    const btnRimPower = document.getElementById('btnRimPower');
 
-      let totalLuma = 0;
-      for (let i = 0; i < pixels.length; i += 4) {
-        totalLuma += 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
-      }
-      const avgLuma = totalLuma / (pixels.length / 4);
-      const approxLux = Math.round(Math.pow(avgLuma / 255, 2) * 12000);
-      const approxEv = Math.max(1, Math.round(Math.log2(Math.max(1, approxLux / 2.5))));
+    function refreshLighting() {
+      const k = parseInt(rangeKelvin.value, 10);
+      const key = parseInt(rangeKey.value, 10);
+      const rim = parseInt(rangeRim.value, 10);
 
-      document.getElementById('luxValue').textContent = `${approxLux} lx`;
-      document.getElementById('evValue').textContent = `EV ${approxEv}`;
+      document.getElementById('txtKey').textContent = `${key}%`;
+      document.getElementById('txtKelvin').textContent = `${k}K`;
+      document.getElementById('txtRim').textContent = isRimOn ? `${rim}%` : 'OFF';
+      document.getElementById('hudChip').textContent = `${k}K • ${key}%`;
 
-      let shutter = '1/50 s';
-      if (approxEv >= 13) shutter = '1/2000 s';
-      else if (approxEv >= 11) shutter = '1/500 s';
-      else if (approxEv >= 9) shutter = '1/125 s';
-      else if (approxEv >= 7) shutter = '1/60 s';
-      else shutter = '1/30 s (Subir ISO)';
+      const brightness = 0.5 + (key / 100) * 0.8;
+      const sepia = k < 4500 ? ((4500 - k) / 1800) * 0.35 : 0;
+      camFeed.style.filter = `brightness(${brightness}) sepia(${sepia})`;
 
-      document.getElementById('shutterSuggestion').textContent = `ISO 100 · ${shutter}`;
-      setTimeout(measureLightLoop, 350);
-    }
-
-    /* ================= 3. CALCULADORA DE FILTROS ND ================= */
-    const baseShutter = document.getElementById('baseShutter');
-    const ndStops = document.getElementById('ndStops');
-    const ndOutput = document.getElementById('ndOutput');
-    let calculatedSeconds = 0.25;
-    let timerInterval = null;
-
-    function calculateND() {
-      const base = parseFloat(baseShutter.value);
-      const stops = parseInt(ndStops.value, 10);
-      calculatedSeconds = base * Math.pow(2, stops);
-
-      if (calculatedSeconds < 1) {
-        const denom = Math.round(1 / calculatedSeconds);
-        ndOutput.textContent = `1/${denom} s`;
-      } else if (calculatedSeconds < 60) {
-        ndOutput.textContent = `${calculatedSeconds.toFixed(1).replace(/\.0$/, '')} seg`;
+      if (isRimOn && rim > 0) {
+        const hue = Math.round((rim / 100) * 320);
+        rimEffect.style.boxShadow = `inset 0 0 38px hsla(${hue}, 95%, 55%, 0.78)`;
+        rimEffect.style.opacity = '1';
       } else {
-        const mins = Math.floor(calculatedSeconds / 60);
-        const secs = Math.round(calculatedSeconds % 60);
-        ndOutput.textContent = `${mins}m ${secs}s`;
+        rimEffect.style.boxShadow = 'none';
+        rimEffect.style.opacity = '0';
       }
     }
 
-    baseShutter.addEventListener('change', calculateND);
-    ndStops.addEventListener('change', calculateND);
-    calculateND();
-
-    document.getElementById('btnNdTimer').addEventListener('click', () => {
-      clearInterval(timerInterval);
-      let remaining = Math.max(1, Math.round(calculatedSeconds));
-      const display = document.getElementById('timerDisplay');
-      display.textContent = `Exponiendo: ${remaining}s...`;
-
-      timerInterval = setInterval(() => {
-        remaining--;
-        if (remaining <= 0) {
-          clearInterval(timerInterval);
-          display.textContent = '¡Exposición completada!';
-        } else {
-          display.textContent = `Exponiendo: ${remaining}s...`;
-        }
-      }, 1000);
+    btnRimPower.addEventListener('click', () => {
+      isRimOn = !isRimOn;
+      btnRimPower.textContent = isRimOn ? 'Encendida' : 'Apagada';
+      btnRimPower.classList.toggle('is-off', !isRimOn);
+      refreshLighting();
     });
 
-    /* ================= 4. CHECKLISTS ================= */
-    const defaultLists = {
-      mochila: [
-        { text: 'Cuerpo de cámara + sensor limpio', done: false },
-        { text: 'Baterías cargadas al 100% + extras', done: false },
-        { text: 'Tarjetas SD formateadas en cámara', done: false },
-        { text: 'Lentes principales (24-70mm / 70-180mm)', done: false },
-        { text: 'Capturadora HDMI-USB-C y cable corto', done: false }
-      ],
-      camara: [
-        { text: 'Formato RAW + JPEG / Perfil Log activado', done: false },
-        { text: 'Velocidad de obturación (regla 180°)', done: false },
-        { text: 'Balance de blancos manual fijado', done: false },
-        { text: 'Salida HDMI limpia (sin menús en pantalla)', done: false }
-      ],
-      audio: [
-        { text: 'Micrófonos inalámbricos cargados y emparejados', done: false },
-        { text: 'Nivel de ganancia probado (-12 dB a -6 dB)', done: false },
-        { text: 'Luces LED principales y baterías V-Mount/NP-F', done: false }
-      ]
-    };
+    rangeKey.addEventListener('input', refreshLighting);
+    rangeKelvin.addEventListener('input', refreshLighting);
+    rangeRim.addEventListener('input', refreshLighting);
 
-    let savedLists = JSON.parse(localStorage.getItem('lentepro_checklists')) || defaultLists;
-    let currentListKey = 'mochila';
-
-    function saveLists() {
-      localStorage.setItem('lentepro_checklists', JSON.stringify(savedLists));
+    function setLightPreset(k, key, rim, btn) {
+      document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      rangeKelvin.value = k;
+      rangeKey.value = key;
+      rangeRim.value = rim;
+      isRimOn = true;
+      btnRimPower.textContent = 'Encendida';
+      btnRimPower.classList.remove('is-off');
+      refreshLighting();
     }
 
-    function loadChecklist(key, btnEl) {
-      currentListKey = key;
-      if (btnEl) {
-        document.querySelectorAll('.checklist-tabs .btn-secondary').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
+    refreshLighting();
 
-      const container = document.getElementById('checklistContainer');
-      container.innerHTML = '';
+    /* ================= CALCULADORA ND ================= */
+    function calcND() {
+      const b = parseFloat(document.getElementById('ndBase').value);
+      const s = parseInt(document.getElementById('ndStops').value, 10);
+      const r = b * Math.pow(2, s);
+      document.getElementById('ndResult').textContent = r < 1 ? `1/${Math.round(1 / r)} s` : `${r.toFixed(1).replace(/\.0$/, '')} seg`;
+    }
+    document.getElementById('ndBase').addEventListener('change', calcND);
+    document.getElementById('ndStops').addEventListener('change', calcND);
 
-      savedLists[key].forEach((item, idx) => {
+    /* ================= CHECKLIST ================= */
+    let todos = JSON.parse(localStorage.getItem('lentepro_todos')) || [
+      { text: 'Revisar batería y tarjetas de memoria', done: false },
+      { text: 'Configurar balance de blancos (Kelvin)', done: false },
+      { text: 'Activar salida HDMI limpia en cámara', done: false }
+    ];
+
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+      todos.forEach((t, i) => {
         const row = document.createElement('label');
-        row.className = `check-item ${item.done ? 'done' : ''}`;
-        row.innerHTML = `
-          <input type="checkbox" ${item.done ? 'checked' : ''} />
-          <span>${item.text}</span>
-        `;
+        row.className = `check-line ${t.done ? 'done' : ''}`;
+        row.innerHTML = `<input type="checkbox" ${t.done ? 'checked' : ''} /><span>${t.text}</span>`;
         row.querySelector('input').addEventListener('change', e => {
-          savedLists[key][idx].done = e.target.checked;
-          saveLists();
-          loadChecklist(key);
+          todos[i].done = e.target.checked;
+          localStorage.setItem('lentepro_todos', JSON.stringify(todos));
+          renderTodos();
         });
-        container.appendChild(row);
+        list.appendChild(row);
       });
     }
 
-    document.getElementById('btnAddCheck').addEventListener('click', () => {
-      const input = document.getElementById('newCheckInput');
-      const val = input.value.trim();
-      if (!val) return;
-      savedLists[currentListKey].push({ text: val, done: false });
-      saveLists();
-      input.value = '';
-      loadChecklist(currentListKey);
+    document.getElementById('btnAddTodo').addEventListener('click', () => {
+      const inp = document.getElementById('todoInput');
+      if (!inp.value.trim()) return;
+      todos.push({ text: inp.value.trim(), done: false });
+      localStorage.setItem('lentepro_todos', JSON.stringify(todos));
+      inp.value = '';
+      renderTodos();
     });
-
-    loadChecklist('mochila');
+    renderTodos();
   </script>
 </body>
 </html>
