@@ -152,6 +152,13 @@
       border-color: var(--green);
     }
 
+    .btn-secondary.tally-active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    }
+
     /* ================= 1. MONITOR EXTERNO HDMI / USB-C ================= */
     .monitor-controls-top {
       display: flex;
@@ -172,10 +179,52 @@
       background: #000;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Luz de Recorte (Tally Light) encendida */
+    .viewport-box.tally-on {
+      border: 4px solid var(--red);
+      box-shadow: inset 0 0 22px rgba(239, 68, 68, 0.65), 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+
+    .tally-indicator {
+      display: none;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 25;
+      background: rgba(15, 17, 21, 0.82);
+      border: 1px solid var(--red);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viewport-box.tally-on .tally-indicator {
+      display: flex;
+    }
+
+    .tally-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: blinkRec 1s infinite;
+    }
+
+    @keyframes blinkRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
     .viewport-box.fullscreen-mode {
@@ -476,6 +525,12 @@
         </div>
 
         <div class="viewport-box" id="viewportBox">
+          <!-- Indicador de Luz de Recorte (Tally REC) -->
+          <div class="tally-indicator">
+            <span class="tally-dot"></span>
+            <span>REC / AL AIRE</span>
+          </div>
+
           <video id="hdmiVideo" autoplay playsinline muted style="display:none;"></video>
           <canvas id="monitorCanvas"></canvas>
 
@@ -493,6 +548,7 @@
         <button class="exit-fs-btn" id="btnExitFs">Salir Pantalla Completa ✕</button>
 
         <div class="monitor-tools">
+          <button class="btn-secondary" id="btnTally">Luz Recorte (REC)</button>
           <button class="btn-secondary" id="btnPeaking">Focus Peaking</button>
           <button class="btn-secondary" id="btnZebra">Zebra (95%)</button>
           <button class="btn-secondary" id="btnThirds">Tercios</button>
@@ -682,8 +738,10 @@
     const mCtx = monitorCanvas.getContext('2d', { willReadFrequently: true });
     const cameraSelect = document.getElementById('cameraSelect');
     const monitorStatus = document.getElementById('monitorStatus');
+    const viewportBox = document.getElementById('viewportBox');
 
     const monState = {
+      tally: false,
       peaking: false,
       zebra: false,
       thirds: false,
@@ -802,6 +860,15 @@
       navigator.mediaDevices.addEventListener('devicechange', initExternalMonitor);
     }
 
+    // Luz de Recorte (Tally Light) Encender / Apagar
+    const btnTally = document.getElementById('btnTally');
+    btnTally.addEventListener('click', () => {
+      monState.tally = !monState.tally;
+      btnTally.classList.toggle('tally-active', monState.tally);
+      viewportBox.classList.toggle('tally-on', monState.tally);
+      btnTally.textContent = monState.tally ? 'Luz Recorte: ON' : 'Luz Recorte (REC)';
+    });
+
     function bindMonToggle(btnId, key, fn) {
       const btn = document.getElementById(btnId);
       btn.addEventListener('click', () => {
@@ -823,7 +890,6 @@
       monitorCanvas.classList.toggle('mirrored', on);
     });
 
-    const viewportBox = document.getElementById('viewportBox');
     const btnExitFs = document.getElementById('btnExitFs');
     document.getElementById('btnFullscreen').addEventListener('click', () => {
       viewportBox.classList.add('fullscreen-mode');
@@ -997,6 +1063,13 @@
     });
 
     loadChecklist('mochila');
+
+    // Intento automático de conexión al abrir LentePro
+    window.addEventListener('DOMContentLoaded', () => {
+      if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+        initExternalMonitor();
+      }
+    });
   </script>
 </body>
 </html>
