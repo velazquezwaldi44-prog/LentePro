@@ -1269,6 +1269,148 @@
     });
   </script>
 </body>
-</html>
+</html><nav class="bottom-bar" style="grid-template-columns: repeat(6, 1fr);">
+  <button class="nav-tab active" onclick="goTab('page-luz', this)">
+    <span class="icon">☀️</span>
+    <span data-i18n="navLight">Luz & Set</span>
+  </button>
+  <button class="nav-tab" onclick="goTab('page-mochila', this)">
+    <span class="icon">📷</span>
+    <span data-i18n="navBag">Mochila</span>
+  </button>
+  <button class="nav-tab" onclick="goTab('page-calculos', this)">
+    <span class="icon">🧮</span>
+    <span data-i18n="navCalc">Cálculos</span>
+  </button>
+  <button class="nav-tab" onclick="goTab('page-checklist', this)">
+    <span class="icon">☑️</span>
+    <span data-i18n="navCheck">Checklist</span>
+  </button>
+  <button class="nav-tab" onclick="goTab('page-mixer', this)">
+    <span class="icon">🎛️</span>
+    <span>Mixer</span>
+  </button>
+  <button class="nav-tab" onclick="goTab('page-tienda', this)">
+    <span class="icon">🛍️</span>
+    <span data-i18n="navShop">Tienda</span>
+  </button>
+</nav><section id="page-mixer" class="tab-page">
+  <div class="card-box">
+    <h3 class="gold-title">Consola de Audio RØDEcaster Pro</h3>
+    <p class="desc-text">Controla niveles en tiempo real y dispara efectos de sonido.</p>
+
+    <!-- Faders físicos y Medidores LED -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #000; padding: 14px; border-radius: 12px; border: 1px solid var(--border);">
+      
+      <!-- Canal 1: Micro 1 -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <span style="font-size: 0.7rem; color: var(--muted);">MIC 1</span>
+        <!-- Medidor LED vertical (5 segmentos) -->
+        <div style="width: 14px; height: 110px; background: #1a1a1a; border-radius: 4px; display: flex; flex-direction: column-reverse; gap: 3px; padding: 3px;">
+          <div class="led-seg m1" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m1" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m1" style="height: 18px; background: #eab308;"></div>
+          <div class="led-seg m1" style="height: 18px; background: #ef4444;"></div>
+          <div class="led-seg m1" style="height: 18px; background: #1a1a1a;"></div>
+        </div>
+        <!-- Fader Vertical -->
+        <input type="range" class="fader" data-channel="m1" min="0" max="100" value="80" style="writing-mode: vertical-lr; direction: rtl; height: 120px; accent-color: var(--gold);" />
+      </div>
+
+      <!-- Canal 2: Micro 2 -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <span style="font-size: 0.7rem; color: var(--muted);">MIC 2</span>
+        <div style="width: 14px; height: 110px; background: #1a1a1a; border-radius: 4px; display: flex; flex-direction: column-reverse; gap: 3px; padding: 3px;">
+          <div class="led-seg m2" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m2" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m2" style="height: 18px; background: #eab308;"></div>
+          <div class="led-seg m2" style="height: 18px; background: #ef4444;"></div>
+          <div class="led-seg m2" style="height: 18px; background: #1a1a1a;"></div>
+        </div>
+        <input type="range" class="fader" data-channel="m2" min="0" max="100" value="70" style="writing-mode: vertical-lr; direction: rtl; height: 120px; accent-color: var(--gold);" />
+      </div>
+
+      <!-- Canal 3: PC / AUX -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <span style="font-size: 0.7rem; color: var(--muted);">PC</span>
+        <div style="width: 14px; height: 110px; background: #1a1a1a; border-radius: 4px; display: flex; flex-direction: column-reverse; gap: 3px; padding: 3px;">
+          <div class="led-seg m3" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m3" style="height: 18px; background: #22c55e;"></div>
+          <div class="led-seg m3" style="height: 18px; background: #eab308;"></div>
+          <div class="led-seg m3" style="height: 18px; background: #ef4444;"></div>
+          <div class="led-seg m3" style="height: 18px; background: #1a1a1a;"></div>
+        </div>
+        <input type="range" class="fader" data-channel="m3" min="0" max="100" value="60" style="writing-mode: vertical-lr; direction: rtl; height: 120px; accent-color: var(--gold);" />
+      </div>
+
+    </div>
+
+    <!-- Pads de disparo de audio -->
+    <h4 style="font-size: 0.8rem; color: var(--gold); margin: 16px 0 8px;">PADS FX (EFECTOS DE SONIDO)</h4>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+      <button class="sound-pad" data-tone="440" style="background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>🔔</span> Beep Pro
+      </button>
+      <button class="sound-pad" data-tone="880" style="background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>🚀</span> Transición
+      </button>
+      <button class="sound-pad" data-tone="220" style="background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>🚨</span> Alerta Aire
+      </button>
+      <button class="sound-pad" data-tone="1320" style="background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 14px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>✨</span> Chimes
+      </button>
+    </div>
+
+  </div>
+</section>/* LÓGICA DE LA CONSOLA MIXER (FADERS, MEDIDORES LED Y PADS) */
+document.querySelectorAll('.fader').forEach(fader => {
+  fader.addEventListener('input', (e) => {
+    const channel = e.target.getAttribute('data-channel');
+    const val = parseInt(e.target.value, 10);
+    const segments = document.querySelectorAll(`.led-seg.${channel}`);
+    
+    // Calcular cuántos segmentos se encienden según el fader
+    const activeCount = Math.ceil((val / 100) * segments.length);
+    
+    segments.forEach((seg, idx) => {
+      seg.style.opacity = idx < activeCount ? '1' : '0.15';
+    });
+  });
+});
+
+// Inicializar LEDs al cargar
+document.querySelectorAll('.fader').forEach(f => f.dispatchEvent(new Event('input')));
+
+// Pads de sonido (Disparan beep real con Web Audio API)
+document.querySelectorAll('.sound-pad').forEach(pad => {
+  pad.addEventListener('click', () => {
+    // Feedback visual al presionar
+    pad.style.transform = 'scale(0.96)';
+    setTimeout(() => { pad.style.transform = 'scale(1)'; }, 100);
+
+    try {
+      const freq = parseFloat(pad.getAttribute('data-tone'));
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+      
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+    } catch (e) {
+      console.log('Audio no soportado');
+    }
+  });
+});
+
     
     
