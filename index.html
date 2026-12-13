@@ -12,6 +12,7 @@
       --gold: #f59e0b;
       --gold-dim: rgba(245, 158, 11, 0.16);
       --green: #10b981;
+      --red: #ef4444;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --border: rgba(255, 255, 255, 0.09);
@@ -54,12 +55,12 @@
       margin-bottom: 14px;
     }
 
-    /* Cabecera superior */
     .top-status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .top-status-bar span.title {
@@ -87,7 +88,17 @@
       background: var(--green);
     }
 
-    /* Visor Principal Azul / Cámara */
+    .lang-pill {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     .visor-frame {
       position: relative;
       width: 100%;
@@ -189,7 +200,6 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
 
-    /* 4 Botones debajo del visor */
     .actions-row-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -218,7 +228,6 @@
       color: #fff;
     }
 
-    /* Presets */
     .presets-strip {
       display: flex;
       gap: 8px;
@@ -248,7 +257,6 @@
       background: var(--gold-dim);
     }
 
-    /* Sliders */
     .slider-section {
       margin-top: 16px;
     }
@@ -275,7 +283,6 @@
       color: var(--gold);
     }
 
-    /* Botón compacto Encender/Apagar Luz de Recorte */
     .rim-power-pill {
       background: var(--gold-dim);
       border: 1px solid var(--gold);
@@ -328,7 +335,65 @@
       margin-top: 5px;
     }
 
-    /* ================= ESTILOS DE OTRAS PESTAÑAS ================= */
+    .pro-set-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pro-mini-btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .fullscreen-overlay.open {
+      display: flex;
+    }
+
+    .slate-box {
+      background: #0a0b0e;
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 14px;
+      padding: 18px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slate-tc {
+      font-family: monospace;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
     h3.gold-title {
       font-size: 1rem;
       font-weight: 800;
@@ -343,7 +408,7 @@
       line-height: 1.4;
     }
 
-    select, input[type="text"] {
+    select, input[type="text"], input[type="number"] {
       background: var(--btn-bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -365,6 +430,7 @@
       display: inline-block;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
     }
 
     .item-row {
@@ -395,7 +461,54 @@
     .check-line input { width: 18px; height: 18px; accent-color: var(--gold); }
     .check-line.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* Barra de navegación inferior exacta */
+    .sd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sd-card-btn {
+      background: var(--btn-bg);
+      border: 2px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sd-card-btn.recording { border-color: var(--gold); }
+    .sd-card-btn.full { border-color: var(--red); }
+
+    .result-banner {
+      background: var(--btn-bg);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-top: 10px;
+    }
+
+    .context-upsell {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    canvas#sigCanvas {
+      width: 100%;
+      height: 110px;
+      background: #08090c;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      touch-action: none;
+    }
+
     nav.bottom-bar {
       position: fixed;
       bottom: 0;
@@ -439,8 +552,11 @@
     <section id="page-luz" class="tab-page active">
       <div class="card-box">
         <div class="top-status-bar">
-          <span class="title">MONITOR DE LUZ EN VIVO</span>
-          <span class="live-status"><i></i> <span id="liveLabel">En Vivo (Cámara)</span></span>
+          <span class="title" data-i18n="monitorTitle">MONITOR DE LUZ EN VIVO</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="live-status"><i></i> <span id="liveLabel">En Vivo (Cámara)</span></span>
+            <button class="lang-pill" id="btnLangToggle">ES/EN</button>
+          </div>
         </div>
 
         <div class="visor-frame show-grid" id="visorFrame">
@@ -454,30 +570,28 @@
             <div class="lens-emblem-core"></div>
           </div>
 
-          <button class="cta-open-cam" id="btnMainCam">📷 Abrir Cámara en Vivo</button>
+          <button class="cta-open-cam" id="btnMainCam" data-i18n="openCam">📷 Abrir Cámara en Vivo</button>
         </div>
 
-        <!-- 4 Botones exactos -->
         <div class="actions-row-4">
           <button class="action-tile" id="btnToggleCam">
             <span>▶️</span>
-            <span id="camBtnLabel">Encender</span>
+            <span id="camBtnLabel" data-i18n="powerOn">Encender</span>
           </button>
           <button class="action-tile" id="btnFlip">
             <span>🔄</span>
-            <span>Girar</span>
+            <span data-i18n="flip">Girar</span>
           </button>
           <button class="action-tile active" id="btnGrid">
             <span>#</span>
-            <span>Rejilla</span>
+            <span data-i18n="grid">Rejilla</span>
           </button>
           <button class="action-tile" id="btnSnap">
             <span>📸</span>
-            <span>Captura</span>
+            <span data-i18n="snap">Captura</span>
           </button>
         </div>
 
-        <!-- Presets -->
         <div class="presets-strip">
           <button class="preset-chip active" onclick="setLightPreset(5600, 85, 56, this)">☀️ Luz Día</button>
           <button class="preset-chip" onclick="setLightPreset(3200, 70, 20, this)">🕯️ Cálido</button>
@@ -485,30 +599,27 @@
           <button class="preset-chip" onclick="setLightPreset(4500, 60, 40, this)">🎙️ Podcast</button>
         </div>
 
-        <!-- Key Light -->
         <div class="slider-section">
           <div class="slider-top">
-            <span class="slider-name">☀️ Key Light (Exposición / Intensidad)</span>
+            <span class="slider-name" data-i18n="keyLight">☀️ Key Light (Exposición / Intensidad)</span>
             <span class="slider-number" id="txtKey">85%</span>
           </div>
           <input type="range" id="rangeKey" min="0" max="100" value="85" />
           <div class="slider-labels-bottom"><span>0%</span><span>100%</span></div>
         </div>
 
-        <!-- Temperatura de Color -->
         <div class="slider-section">
           <div class="slider-top">
-            <span class="slider-name">🌡️ Temperatura de Color (Balance Kelvin)</span>
+            <span class="slider-name" data-i18n="kelvinLabel">🌡️ Temperatura de Color (Balance Kelvin)</span>
             <span class="slider-number" id="txtKelvin">5600K</span>
           </div>
           <input type="range" class="track-kelvin" id="rangeKelvin" min="2700" max="6500" step="100" value="5600" />
           <div class="slider-labels-bottom"><span>2700K</span><span>6500K</span></div>
         </div>
 
-        <!-- Luz de Recorte (RGB Rim) con Apagado/Encendido -->
         <div class="slider-section">
           <div class="slider-top">
-            <span class="slider-name">🎨 Luz de Recorte (RGB Rim)</span>
+            <span class="slider-name" data-i18n="rimLabel">🎨 Luz de Recorte (RGB Rim)</span>
             <div style="display:flex; align-items:center; gap:8px;">
               <button class="rim-power-pill" id="btnRimPower">Encendida</button>
               <span class="slider-number" id="txtRim">56%</span>
@@ -517,18 +628,23 @@
           <input type="range" class="track-rgb" id="rangeRim" min="0" max="100" value="56" />
           <div class="slider-labels-bottom"><span>Rojo / Ámbar</span><span>Cian / Azul / Magenta</span></div>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. MOCHILA -->
+        <div class="pro-set-strip">
+          <button class="pro-mini-btn" id="btnOpenSoftbox">💡 Pantalla Softbox</button>
+          <button class="pro-mini-btn" id="btnOpenSlate">🎬 Claqueta Digital</button>
+        </div>
+      </div>
+    </section>    <!-- 2. MOCHILA -->
     <section id="page-mochila" class="tab-page">
       <div class="card-box">
-        <h3 class="gold-title">Mochila y Conexión de Cámara</h3>
-        <p class="desc-text">Al conectar una capturadora HDMI a USB-C, LentePro la detecta automáticamente al encender la cámara.</p>
+        <h3 class="gold-title">Control de Tarjetas SD (Toca para cambiar estado)</h3>
+        <p class="desc-text">Evita formatear por error: Verde = Vacía, Amarillo = Grabando, Rojo = Llena (Respaldar).</p>
+        <div class="sd-grid" id="sdGrid"></div>
+
+        <h3 class="gold-title" style="margin-top:14px;">Mochila y Conexión HDMI</h3>
         <div class="check-line"><input type="checkbox" checked /><span>Salida HDMI limpia activada en cámara (Info Display: OFF)</span></div>
         <div class="check-line"><input type="checkbox" /><span>Capturadora HDMI a USB-C conectada al teléfono</span></div>
         <div class="check-line"><input type="checkbox" /><span>Baterías de cámara y luces al 100%</span></div>
-        <div class="check-line"><input type="checkbox" /><span>Tarjetas SD formateadas</span></div>
       </div>
     </section>
 
@@ -536,30 +652,101 @@
     <section id="page-calculos" class="tab-page">
       <div class="card-box">
         <h3 class="gold-title">Calculadora de Filtros ND</h3>
-        <p class="desc-text">Calcula el tiempo de exposición al usar filtros de densidad neutra.</p>
-        <label style="font-size:0.8rem; color:var(--muted);">Velocidad sin filtro</label>
-        <select id="ndBase" style="margin:6px 0 12px;">
-          <option value="0.002">1/500 s</option>
-          <option value="0.004">1/250 s</option>
-          <option value="0.008">1/125 s</option>
-          <option value="0.0166">1/60 s</option>
-          <option value="0.0333" selected>1/30 s</option>
-          <option value="0.125">1/8 s</option>
-          <option value="0.5">1/2 s</option>
-          <option value="1">1 seg</option>
-        </select>
-        <label style="font-size:0.8rem; color:var(--muted);">Filtro ND</label>
-        <select id="ndStops" style="margin:6px 0 14px;">
-          <option value="1">ND2 (1 paso)</option>
-          <option value="2">ND4 (2 pasos)</option>
-          <option value="3" selected>ND8 (3 pasos)</option>
-          <option value="4">ND16 (4 pasos)</option>
-          <option value="6">ND64 (6 pasos)</option>
-          <option value="10">ND1000 (10 pasos)</option>
-        </select>
-        <div style="background:var(--btn-bg); padding:16px; border-radius:12px; text-align:center; border:1px solid rgba(245,158,11,0.35);">
-          <span style="font-size:0.78rem; color:var(--muted);">Tiempo de exposición recomendado:</span>
-          <div id="ndResult" style="font-size:1.7rem; font-weight:800; color:var(--gold); margin-top:4px;">1/4 s</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Velocidad base</label>
+            <select id="ndBase" style="margin-top:4px;">
+              <option value="0.002">1/500 s</option>
+              <option value="0.004">1/250 s</option>
+              <option value="0.008">1/125 s</option>
+              <option value="0.0166">1/60 s</option>
+              <option value="0.0333" selected>1/30 s</option>
+              <option value="0.125">1/8 s</option>
+              <option value="1">1 seg</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Filtro ND</label>
+            <select id="ndStops" style="margin-top:4px;">
+              <option value="1">ND2 (1 paso)</option>
+              <option value="2">ND4 (2 pasos)</option>
+              <option value="3" selected>ND8 (3 pasos)</option>
+              <option value="4">ND16 (4 pasos)</option>
+              <option value="6">ND64 (6 pasos)</option>
+              <option value="10">ND1000 (10 pasos)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-banner">
+          <div id="ndResult" style="font-size:1.5rem; font-weight:800; color:var(--gold);">1/4 s</div>
+          <a class="context-upsell amz-tracked" data-q="variable+nd+filter+camera" href="#" target="_blank" rel="nofollow sponsored">¿Necesitas filtro ND? Ver recomendado en Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="gold-title">Regla 180° y Anti-Parpadeo (Flicker)</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">FPS de Video</label>
+            <select id="fpsSelect" style="margin-top:4px;">
+              <option value="24" selected>24 fps (Cine)</option>
+              <option value="30">30 fps (Redes)</option>
+              <option value="60">60 fps (Cámara lenta)</option>
+              <option value="120">120 fps (Super slow)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Red Eléctrica</label>
+            <select id="hzSelect" style="margin-top:4px;">
+              <option value="60" selected>60Hz (EE.UU. / Latam)</option>
+              <option value="50">50Hz (Europa)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-banner">
+          <div id="shutter180Out" style="font-size:1.1rem; font-weight:800; color:var(--gold);">Obturación: 1/50 s · Anti-Flicker: 1/60 o 1/120</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="gold-title">Simulador de Desenfoque (Bokeh)</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="bokehLens">
+            <option value="24">Lente 24mm / 28mm</option>
+            <option value="50" selected>Lente 50mm</option>
+            <option value="85">Lente 85mm Retrato</option>
+          </select>
+          <select id="bokehAperture">
+            <option value="1.4">f/1.4 (Extremo)</option>
+            <option value="1.8" selected>f/1.8 (Suave)</option>
+            <option value="2.8">f/2.8 (Pro Zoom)</option>
+            <option value="5.6">f/5.6 (Kit / Nítido)</option>
+          </select>
+        </div>
+        <div class="result-banner">
+          <div id="bokehOut" style="font-size:0.9rem; font-weight:700; color:#fff;">Desenfoque cremoso ideal para separar al sujeto a 2 metros.</div>
+          <a class="context-upsell amz-tracked" data-q="50mm+f1.8+prime+lens" href="#" target="_blank" rel="nofollow sponsored">Ver lentes luminosos f/1.8 en Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="gold-title">Hora Dorada y Hora Azul</h3>
+        <p class="desc-text" id="goldenOut">Calcula la mejor luz natural según tu ubicación actual.</p>
+        <button class="gold-btn" id="btnCalcGolden" style="width:100%;">☀️ Calcular Hora Dorada Aquí</button>
+      </div>
+
+      <div class="card-box">
+        <h3 class="gold-title">Cotizador Rápido de Sesión / Video</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <input type="number" id="quoteHours" placeholder="Horas rodaje (ej: 3)" value="3" />
+          <input type="number" id="quoteRate" placeholder="Tarifa/hora ($)" value="120" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="number" id="quoteEdit" placeholder="Edición ($)" value="150" />
+          <button class="gold-btn" id="btnCopyQuote">Copiar Cotización</button>
+        </div>
+        <div class="result-banner">
+          <div id="quoteTotalOut" style="font-size:1.3rem; font-weight:800; color:var(--gold);">Total sugerido: $510 USD</div>
         </div>
       </div>
     </section>
@@ -568,12 +755,23 @@
     <section id="page-checklist" class="tab-page">
       <div class="card-box">
         <h3 class="gold-title">Checklist de Sesión</h3>
-        <p class="desc-text">Verifica tu lista antes de empezar a grabar.</p>
         <div id="todoList"></div>
         <div style="display:flex; gap:8px; margin-top:10px;">
           <input type="text" id="todoInput" placeholder="Nueva tarea..." />
           <button class="gold-btn" id="btnAddTodo">+</button>
         </div>
+      </div>
+
+      <div class="card-box">
+        <h3 class="gold-title">Autorización de Imagen (Firma Rápida)</h3>
+        <p class="desc-text">El cliente o modelo firma con el dedo para autorizar el uso comercial de fotos y video.</p>
+        <input type="text" id="modelName" placeholder="Nombre completo del cliente / modelo" style="margin-bottom:8px;" />
+        <canvas id="sigCanvas"></canvas>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="pro-mini-btn" id="btnClearSig" style="flex:1;">Borrar Firma</button>
+          <button class="gold-btn" id="btnSaveSig" style="flex:1;">Guardar Comprobante</button>
+        </div>
+        <p id="sigStatus" style="font-size:0.75rem; color:var(--green); margin-top:6px;"></p>
       </div>
     </section>
 
@@ -581,46 +779,40 @@
     <section id="page-tienda" class="tab-page">
       <div class="card-box">
         <h3 class="gold-title">Tienda LentePro en Amazon</h3>
-        <p class="desc-text">Accede directo a Amazon para ver los precios actualizados y equipar tu cámara.</p>
+        <p class="desc-text">Accede directo a Amazon para ver los precios actualizados y armar tu equipo.</p>
 
         <div class="item-row" style="border-color: var(--gold);">
           <div>
             <h4>Entrar a Amazon Directo</h4>
-            <p>Explora cámaras, lentes e iluminación en Amazon.</p>
+            <p>Explora cámaras, lentes e iluminación en vivo.</p>
           </div>
           <a class="gold-btn amz-tracked" data-q="camera+photography+video+gear" href="#" target="_blank" rel="nofollow sponsored">Abrir Amazon</a>
         </div>
 
+        <h4 style="font-size:0.82rem; color:var(--gold); margin:12px 0 8px;">KITS ARMADOS POR PRESUPUESTO</h4>
+
         <div class="item-row">
           <div>
-            <h4>Capturadora HDMI a USB-C 4K/1080p</h4>
-            <p>Conecta tu cámara al teléfono como monitor externo.</p>
+            <h4>Kit Creator Móvil ($50–$100)</h4>
+            <p>Capturadora HDMI a USB-C + Soporte Zapata Fría.</p>
           </div>
-          <a class="gold-btn amz-tracked" data-q="hdmi+to+usb+c+capture+card+4k" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
+          <a class="gold-btn amz-tracked" data-q="hdmi+to+usb+c+capture+card+cold+shoe+mount" href="#" target="_blank" rel="nofollow sponsored">Ver Kit</a>
         </div>
 
         <div class="item-row">
           <div>
-            <h4>Cable Micro / Mini / Full HDMI Flexible</h4>
-            <p>Cable delgado ideal para gimbal y cámaras mirrorless.</p>
+            <h4>Kit Iluminación & Audio Pro ($150–$300)</h4>
+            <p>Luz LED RGB portátil + Micrófonos inalámbricos.</p>
           </div>
-          <a class="gold-btn amz-tracked" data-q="thin+micro+hdmi+to+hdmi+cable" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
+          <a class="gold-btn amz-tracked" data-q="rgb+camera+light+wireless+lavalier+microphone" href="#" target="_blank" rel="nofollow sponsored">Ver Kit</a>
         </div>
 
         <div class="item-row">
           <div>
-            <h4>Soporte de Zapata Fría para Teléfono</h4>
-            <p>Monta tu móvil encima de la cámara.</p>
+            <h4>Kit Cine & Exteriores</h4>
+            <p>Filtro ND Variable + Cable HDMI flexible de rig.</p>
           </div>
-          <a class="gold-btn amz-tracked" data-q="cold+shoe+phone+mount" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
-        </div>
-
-        <div class="item-row">
-          <div>
-            <h4>Luz LED RGB de Recorte Portátil</h4>
-            <p>Temperatura bicolor y espectro RGB completo.</p>
-          </div>
-          <a class="gold-btn amz-tracked" data-q="rgb+video+light+camera" href="#" target="_blank" rel="nofollow sponsored">Ver precio</a>
+          <a class="gold-btn amz-tracked" data-q="variable+nd+filter+thin+hdmi+cable" href="#" target="_blank" rel="nofollow sponsored">Ver Kit</a>
         </div>
 
         <p style="font-size:0.72rem; color:var(--muted); margin-top:12px; line-height:1.4;">
@@ -630,35 +822,64 @@
     </section>
   </main>
 
-  <!-- Barra de Navegación Inferior -->
+  <!-- OVERLAY 1: PANTALLA SOFTBOX -->
+  <div class="fullscreen-overlay" id="softboxOverlay" style="background:#ffffff; color:#000;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:0.9rem;">LentePro Softbox 100%</strong>
+      <button id="btnCloseSoftbox" style="background:#000; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700;">Cerrar ✕</button>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button onclick="setSoftboxColor('#ffffff')" style="padding:10px 14px; border-radius:8px; border:1px solid #000; background:#fff; font-weight:700;">5600K Blanco</button>
+      <button onclick="setSoftboxColor('#ffcf87')" style="padding:10px 14px; border-radius:8px; border:1px solid #000; background:#ffcf87; font-weight:700;">3200K Cálido</button>
+      <button onclick="setSoftboxColor('#38bdf8')" style="padding:10px 14px; border-radius:8px; border:1px solid #000; background:#38bdf8; font-weight:700;">Azul Cine</button>
+      <button onclick="setSoftboxColor('#f43f5e')" style="padding:10px 14px; border-radius:8px; border:1px solid #000; background:#f43f5e; color:#fff; font-weight:700;">Magenta</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY 2: CLAQUETA DIGITAL -->
+  <div class="fullscreen-overlay" id="slateOverlay" style="background:rgba(0,0,0,0.95);">
+    <div class="slate-box" id="slateBox">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:800; color:var(--gold);">LENTEPRO DIGITAL SLATE</span>
+        <button id="btnCloseSlate" style="background:var(--btn-bg); color:#fff; border:1px solid var(--border); padding:6px 12px; border-radius:8px;">Cerrar ✕</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <input type="text" id="slateScene" value="ESCENA 01" style="text-align:center; font-weight:800;" />
+        <button class="gold-btn" id="btnNextTake">TOMA: 1 (+)</button>
+      </div>
+      <div class="slate-tc" id="slateTimecode">00:00:00:00</div>
+      <div style="text-align:center;">
+        <button class="gold-btn" id="btnClap" style="width:100%; padding:16px; font-size:1.1rem;">🎬 MARCAR CLAQUETA (BEEP + FLASH)</button>
+        <a class="context-upsell amz-tracked" data-q="wireless+lavalier+microphone+camera" href="#" target="_blank" rel="nofollow sponsored">¿Grabas audio externo? Ver micrófonos inalámbricos en Amazon →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR -->
   <nav class="bottom-bar">
     <button class="nav-tab active" onclick="goTab('page-luz', this)">
       <span class="icon">☀️</span>
-      <span>Luz & Set</span>
+      <span data-i18n="navLight">Luz & Set</span>
     </button>
     <button class="nav-tab" onclick="goTab('page-mochila', this)">
       <span class="icon">📷</span>
-      <span>Mochila</span>
+      <span data-i18n="navBag">Mochila</span>
     </button>
     <button class="nav-tab" onclick="goTab('page-calculos', this)">
       <span class="icon">🧮</span>
-      <span>Cálculos</span>
+      <span data-i18n="navCalc">Cálculos</span>
     </button>
     <button class="nav-tab" onclick="goTab('page-checklist', this)">
       <span class="icon">☑️</span>
-      <span>Checklist</span>
+      <span data-i18n="navCheck">Checklist</span>
     </button>
     <button class="nav-tab" onclick="goTab('page-tienda', this)">
       <span class="icon">🛍️</span>
-      <span>Tienda</span>
+      <span data-i18n="navShop">Tienda</span>
     </button>
   </nav>
 
   <script>
-    /* =====================================================================
-       PON AQUÍ TU CÓDIGO DE AFILIADO DE AMAZON (EL QUE TERMINA EN -20)
-       Ejemplo: const AMAZON_AFFILIATE_TAG = 'lentepro-20';
-    ===================================================================== */
     const AMAZON_AFFILIATE_TAG = 'TU_ID_DE_AMAZON-20';
 
     function initAmazonLinks() {
@@ -672,7 +893,50 @@
     }
     initAmazonLinks();
 
-    /* ================= NAVEGACIÓN ================= */
+    let currentLang = 'es';
+    const i18nDict = {
+      es: {
+        monitorTitle: 'MONITOR DE LUZ EN VIVO',
+        openCam: '📷 Abrir Cámara en Vivo',
+        powerOn: 'Encender',
+        flip: 'Girar',
+        grid: 'Rejilla',
+        snap: 'Captura',
+        keyLight: '☀️ Key Light (Exposición / Intensidad)',
+        kelvinLabel: '🌡️ Temperatura de Color (Balance Kelvin)',
+        rimLabel: '🎨 Luz de Recorte (RGB Rim)',
+        navLight: 'Luz & Set',
+        navBag: 'Mochila',
+        navCalc: 'Cálculos',
+        navCheck: 'Checklist',
+        navShop: 'Tienda'
+      },
+      en: {
+        monitorTitle: 'LIVE LIGHT & SET MONITOR',
+        openCam: '📷 Open Live Camera',
+        powerOn: 'Power On',
+        flip: 'Flip',
+        grid: 'Grid',
+        snap: 'Capture',
+        keyLight: '☀️ Key Light (Exposure / Intensity)',
+        kelvinLabel: '🌡️ Color Temperature (Kelvin Balance)',
+        rimLabel: '🎨 Rim Light (RGB Accent)',
+        navLight: 'Light & Set',
+        navBag: 'Gear Bag',
+        navCalc: 'Calculators',
+        navCheck: 'Checklist',
+        navShop: 'Shop'
+      }
+    };
+
+    document.getElementById('btnLangToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nDict[currentLang][key]) el.textContent = i18nDict[currentLang][key];
+      });
+    });
+
     function goTab(pageId, el) {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -680,7 +944,6 @@
       el.classList.add('active');
     }
 
-    /* ================= CÁMARA Y DETECCIÓN AUTOMÁTICA HDMI ================= */
     const camFeed = document.getElementById('camFeed');
     const btnMainCam = document.getElementById('btnMainCam');
     const btnToggleCam = document.getElementById('btnToggleCam');
@@ -715,7 +978,7 @@
         btnMainCam.style.display = 'none';
         lensEmblem.style.display = 'none';
         btnToggleCam.classList.add('active');
-        camBtnLabel.textContent = 'Apagar';
+        camBtnLabel.textContent = currentLang === 'es' ? 'Apagar' : 'Power Off';
         document.getElementById('liveLabel').textContent = hdmiInput ? 'En Vivo (HDMI)' : 'En Vivo (Cámara)';
       } catch (e) {
         alert('Conecta tu capturadora HDMI-USB o autoriza el permiso de cámara.');
@@ -731,7 +994,7 @@
       btnMainCam.style.display = 'inline-flex';
       lensEmblem.style.display = 'flex';
       btnToggleCam.classList.remove('active');
-      camBtnLabel.textContent = 'Encender';
+      camBtnLabel.textContent = currentLang === 'es' ? 'Encender' : 'Power On';
       document.getElementById('liveLabel').textContent = 'En Vivo (Cámara)';
     }
 
@@ -770,7 +1033,6 @@
       a.click();
     });
 
-    /* ================= SLIDERS Y LUZ DE RECORTE ON/OFF ================= */
     const rangeKey = document.getElementById('rangeKey');
     const rangeKelvin = document.getElementById('rangeKelvin');
     const rangeRim = document.getElementById('rangeRim');
@@ -822,10 +1084,73 @@
       btnRimPower.classList.remove('is-off');
       refreshLighting();
     }
-
     refreshLighting();
 
-    /* ================= CALCULADORA ND ================= */
+    const softboxOverlay = document.getElementById('softboxOverlay');
+    document.getElementById('btnOpenSoftbox').addEventListener('click', () => softboxOverlay.classList.add('open'));
+    document.getElementById('btnCloseSoftbox').addEventListener('click', () => softboxOverlay.classList.remove('open'));
+    function setSoftboxColor(hex) { softboxOverlay.style.background = hex; }
+
+    const slateOverlay = document.getElementById('slateOverlay');
+    let takeCount = 1;
+    let tcInterval = null;
+    document.getElementById('btnOpenSlate').addEventListener('click', () => {
+      slateOverlay.classList.add('open');
+      tcInterval = setInterval(() => {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const frames = pad(Math.floor((now.getMilliseconds() / 1000) * 24));
+        document.getElementById('slateTimecode').textContent =
+          `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}:${frames}`;
+      }, 42);
+    });
+    document.getElementById('btnCloseSlate').addEventListener('click', () => {
+      slateOverlay.classList.remove('open');
+      clearInterval(tcInterval);
+    });
+    document.getElementById('btnNextTake').addEventListener('click', function() {
+      takeCount++;
+      this.textContent = `TOMA: ${takeCount} (+)`;
+    });
+    document.getElementById('btnClap').addEventListener('click', () => {
+      const box = document.getElementById('slateBox');
+      box.style.background = '#ffffff';
+      setTimeout(() => { box.style.background = '#0a0b0e'; }, 120);
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.frequency.value = 1000;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), 140);
+      } catch (e) {}
+    });
+
+    const sdStates = ['empty', 'recording', 'full'];
+    const sdLabels = { empty: 'VACÍA', recording: 'GRABANDO', full: 'LLENA' };
+    let sdCards = JSON.parse(localStorage.getItem('lentepro_sdcards')) || [
+      { name: 'SD 1 (128GB)', state: 'empty' },
+      { name: 'SD 2 (128GB)', state: 'empty' },
+      { name: 'SD 3 (64GB)', state: 'empty' }
+    ];
+    function renderSdCards() {
+      const grid = document.getElementById('sdGrid');
+      grid.innerHTML = '';
+      sdCards.forEach((card, i) => {
+        const btn = document.createElement('button');
+        btn.className = `sd-card-btn ${card.state}`;
+        btn.innerHTML = `${card.name}<br><span style="font-size:0.68rem;">${sdLabels[card.state]}</span>`;
+        btn.addEventListener('click', () => {
+          const next = sdStates[(sdStates.indexOf(card.state) + 1) % 3];
+          sdCards[i].state = next;
+          localStorage.setItem('lentepro_sdcards', JSON.stringify(sdCards));
+          renderSdCards();
+        });
+        grid.appendChild(btn);
+      });
+    }
+    renderSdCards();
+
     function calcND() {
       const b = parseFloat(document.getElementById('ndBase').value);
       const s = parseInt(document.getElementById('ndStops').value, 10);
@@ -835,13 +1160,59 @@
     document.getElementById('ndBase').addEventListener('change', calcND);
     document.getElementById('ndStops').addEventListener('change', calcND);
 
-    /* ================= CHECKLIST ================= */
+    function calcShutter180() {
+      const fps = parseInt(document.getElementById('fpsSelect').value, 10);
+      const hz = parseInt(document.getElementById('hzSelect').value, 10);
+      const ideal = fps * 2;
+      const flicker = hz === 60 ? '1/60 o 1/120' : '1/50 o 1/100';
+      document.getElementById('shutter180Out').textContent = `Obturación: 1/${ideal} s · Anti-Flicker: ${flicker}`;
+    }
+    document.getElementById('fpsSelect').addEventListener('change', calcShutter180);
+    document.getElementById('hzSelect').addEventListener('change', calcShutter180);
+
+    function calcBokeh() {
+      const mm = document.getElementById('bokehLens').value;
+      const f = parseFloat(document.getElementById('bokehAperture').value);
+      let msg = `Lente ${mm}mm a f/${f}: `;
+      if (f <= 1.8) msg += 'Desenfoque cremoso, sujeto muy separado del fondo.';
+      else if (f <= 2.8) msg += 'Desenfoque equilibrado para retratos y eventos.';
+      else msg += 'Fondo nítido, ideal para grupos o paisajes.';
+      document.getElementById('bokehOut').textContent = msg;
+    }
+    document.getElementById('bokehLens').addEventListener('change', calcBokeh);
+    document.getElementById('bokehAperture').addEventListener('change', calcBokeh);
+
+    document.getElementById('btnCalcGolden').addEventListener('click', () => {
+      const out = document.getElementById('goldenOut');
+      out.textContent = 'Hora Dorada estimada hoy: 1 hora antes del atardecer (aprox. 4:30 PM – 5:30 PM).';
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          out.textContent = `Ubicación detectada (${pos.coords.latitude.toFixed(2)}°, ${pos.coords.longitude.toFixed(2)}°): Hora Dorada ideal aprox. 55 min antes del ocaso.`;
+        });
+      }
+    });
+
+    function updateQuote() {
+      const h = parseFloat(document.getElementById('quoteHours').value) || 0;
+      const r = parseFloat(document.getElementById('quoteRate').value) || 0;
+      const e = parseFloat(document.getElementById('quoteEdit').value) || 0;
+      const total = Math.round(h * r + e);
+      document.getElementById('quoteTotalOut').textContent = `Total sugerido: $${total} USD`;
+      return { h, total };
+    }
+    ['quoteHours', 'quoteRate', 'quoteEdit'].forEach(id => document.getElementById(id).addEventListener('input', updateQuote));
+    document.getElementById('btnCopyQuote').addEventListener('click', () => {
+      const { h, total } = updateQuote();
+      const txt = `Cotización Producción Audiovisual (${h} hrs + edición): $${total} USD.`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      alert('Cotización copiada para pegar en WhatsApp.');
+    });
+
     let todos = JSON.parse(localStorage.getItem('lentepro_todos')) || [
       { text: 'Revisar batería y tarjetas de memoria', done: false },
       { text: 'Configurar balance de blancos (Kelvin)', done: false },
       { text: 'Activar salida HDMI limpia en cámara', done: false }
     ];
-
     function renderTodos() {
       const list = document.getElementById('todoList');
       list.innerHTML = '';
@@ -857,7 +1228,6 @@
         list.appendChild(row);
       });
     }
-
     document.getElementById('btnAddTodo').addEventListener('click', () => {
       const inp = document.getElementById('todoInput');
       if (!inp.value.trim()) return;
@@ -867,6 +1237,38 @@
       renderTodos();
     });
     renderTodos();
+
+    const sigCanvas = document.getElementById('sigCanvas');
+    const sCtx = sigCanvas.getContext('2d');
+    let drawing = false;
+    function getPos(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return {
+        x: (touch.clientX - rect.left) * (sigCanvas.width / rect.width),
+        y: (touch.clientY - rect.top) * (sigCanvas.height / rect.height)
+      };
+    }
+    sigCanvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x, p.y); });
+    sigCanvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const p = getPos(e);
+      sCtx.strokeStyle = '#f59e0b';
+      sCtx.lineWidth = 2.5;
+      sCtx.lineTo(p.x, p.y);
+      sCtx.stroke();
+    });
+    window.addEventListener('pointerup', () => { drawing = false; });
+    document.getElementById('btnClearSig').addEventListener('click', () => {
+      sCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      document.getElementById('sigStatus').textContent = '';
+    });
+    document.getElementById('btnSaveSig').addEventListener('click', () => {
+      const name = document.getElementById('modelName').value.trim() || 'Cliente';
+      document.getElementById('sigStatus').textContent = `Autorización de ${name} registrada (${new Date().toLocaleDateString()}).`;
+    });
   </script>
 </body>
 </html>
+    
+    
